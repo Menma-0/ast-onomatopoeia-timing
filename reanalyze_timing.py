@@ -1,4 +1,4 @@
-"""Recompute the October 21–22 timing models and their sensitivity analyses."""
+"""Estimate the timing models and their sensitivity to measurement settings."""
 
 import argparse
 import csv
@@ -76,7 +76,7 @@ def measure_sound(item):
         trimmed, bounds = librosa.effects.trim(
             waveform, top_db=threshold, frame_length=2048, hop_length=512
         )
-        # Use the saved analysis's cut segment and terminal-window definition.
+        # Use the final fifth of the active interval for the terminal level.
         active = waveform[bounds[0]:bounds[1]]
         duration = len(trimmed) / rate
         tail = active[-math.ceil(0.20 * len(active)):]

@@ -4,3 +4,11 @@ results/
 *.wav
 *.ono
 *.acc
+
+timing/
+extended/
+additional/
+figures/
+*.raw
+*.lab
+timing_sound_features.csv

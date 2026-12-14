@@ -1,0 +1,58 @@
+{
+  "annotations": {
+    "n_files": 9716,
+    "n_source_types": 105,
+    "n_response_sets": 6020,
+    "n_shared_sets": 692,
+    "n_files_in_shared_sets": 4388,
+    "n_extension_only_files": 5,
+    "n_extension_only_in_shared_sets": 5,
+    "source_types_without_singletons": [
+      "b5/cap1",
+      "c4/clock2",
+      "c4/phone2"
+    ]
+  },
+  "unique_response_sets": {
+    "n_sounds": 5328,
+    "n_source_types": 102
+  },
+  "n_inventory_waveforms": 8542,
+  "missing_waveforms": {
+    "n_sounds": 974,
+    "n_source_types": 72
+  },
+  "available_unique": {
+    "n_sounds": 4354,
+    "n_source_types": 102
+  },
+  "excluded_spectral_record_ids": [
+    "b1/particl1/087",
+    "c4/phone3/042"
+  ],
+  "retained": {
+    "n_sounds": 4352,
+    "n_source_types": 102
+  },
+  "diversity": {
+    "n_responses": 79845,
+    "median_distinct_forms_per_sound": 16.0,
+    "median_most_frequent_form_share": 0.1111111111111111
+  },
+  "H1": {
+    "n_sounds": 4352,
+    "n_source_types": 102,
+    "types_spanning_doubling": 71,
+    "types_exactly_doubling": 2
+  },
+  "single_onset_before_type_filter": {
+    "n_sounds": 2196,
+    "n_source_types": 83
+  },
+  "H4": {
+    "n_sounds": 2191,
+    "n_source_types": 78,
+    "types_spanning_doubling": 43,
+    "types_exactly_doubling": 2
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "source": "October 2026 archived regression summary, H3, within-type slope per within-type SD of the low-frequency ratio from loudness-normalized spectra",
+  "extraction": "Spectra from loudness-normalized waveforms",
+  "coding": "Restricted coding omitting gy, by, dy, zy",
+  "n_sounds": 4352,
+  "n_source_types": 102,
+  "estimate": 0.012902179474853816,
+  "se": 0.0056982603998852
+}
