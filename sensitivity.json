@@ -1,0 +1,113 @@
+{
+  "scope": "Primary estimates and post hoc sensitivity analyses of overlapping samples.",
+  "unit": "Within-type change in percentage points per doubling of active duration.",
+  "interval": "Pointwise 95% t interval with clustering by source type.",
+  "selection": {
+    "annotation_files": 9716,
+    "distinct_response_sets": 6020,
+    "inventory_waveforms": 8542,
+    "extension_only_files_in_shared_sets": 5,
+    "unique_response_sets": 5328,
+    "rating_rule": "At least one response with confidence >= 4 and mean acceptance >= 4.",
+    "candidate_counts": {
+      "qualifying_matched": 4354,
+      "qualifying_unmatched": 0,
+      "no_qualifying_response_matched": 0,
+      "no_qualifying_response_unmatched": 974
+    },
+    "unmatched_with_rating_file": 955,
+    "unmatched_without_rating_file": 19,
+    "matched_outside_primary": 2,
+    "primary_recordings": 4352,
+    "primary_responses": 79845,
+    "qualifying_primary_responses": 13083,
+    "primary_listeners": 623,
+    "unmatched_listeners": 553,
+    "shared_listeners": 553,
+    "shared_types": 72,
+    "primary_timing_spot_checks": 107
+  },
+  "models": [
+    {
+      "sample": "primary",
+      "hypothesis": "H1",
+      "n_sounds": 4352,
+      "n_source_types": 102,
+      "estimate_pp": -6.45482211520968,
+      "ci95_low_pp": -8.544302432535284,
+      "ci95_high_pp": -4.365341797884075
+    },
+    {
+      "sample": "primary",
+      "hypothesis": "H4",
+      "n_sounds": 2191,
+      "n_source_types": 78,
+      "estimate_pp": 10.351821366440447,
+      "ci95_low_pp": 5.74482245543873,
+      "ci95_high_pp": 14.958820277442165
+    },
+    {
+      "sample": "at_most_half_unmatched",
+      "hypothesis": "H1",
+      "n_sounds": 4153,
+      "n_source_types": 96,
+      "estimate_pp": -6.290388678716678,
+      "ci95_low_pp": -8.478847003179691,
+      "ci95_high_pp": -4.101930354253664
+    },
+    {
+      "sample": "at_most_half_unmatched",
+      "hypothesis": "H4",
+      "n_sounds": 2144,
+      "n_source_types": 74,
+      "estimate_pp": 9.816164529470832,
+      "ci95_low_pp": 4.950352272896318,
+      "ci95_high_pp": 14.681976786045345
+    },
+    {
+      "sample": "all_candidates_retained",
+      "hypothesis": "H1",
+      "n_sounds": 829,
+      "n_source_types": 29,
+      "estimate_pp": -7.622982512236772,
+      "ci95_low_pp": -14.315385994503528,
+      "ci95_high_pp": -0.9305790299700156
+    },
+    {
+      "sample": "all_candidates_retained",
+      "hypothesis": "H4",
+      "n_sounds": 594,
+      "n_source_types": 24,
+      "estimate_pp": 12.272523861545594,
+      "ci95_low_pp": 1.9554489095078043,
+      "ci95_high_pp": 22.589598813583386
+    },
+    {
+      "sample": "types_with_unmatched_recordings",
+      "hypothesis": "H1",
+      "n_sounds": 3520,
+      "n_source_types": 72,
+      "estimate_pp": -6.144031519511677,
+      "ci95_low_pp": -8.225606045563877,
+      "ci95_high_pp": -4.062456993459478
+    },
+    {
+      "sample": "types_with_unmatched_recordings",
+      "hypothesis": "H4",
+      "n_sounds": 1597,
+      "n_source_types": 54,
+      "estimate_pp": 9.742872207208872,
+      "ci95_low_pp": 4.466161134238879,
+      "ci95_high_pp": 15.019583280178866
+    },
+    {
+      "sample": "all_matched_recordings",
+      "hypothesis": "H1",
+      "n_sounds": 4354,
+      "n_source_types": 102,
+      "estimate_pp": -6.0989494361367385,
+      "ci95_low_pp": -8.18897679013487,
+      "ci95_high_pp": -4.008922082138605
+    }
+  ]
+}

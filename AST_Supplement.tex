@@ -1,0 +1,70 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=21mm,top=18mm,bottom=19mm]{geometry}
+\usepackage{amsmath,booktabs,tabularx,graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Waveform coverage and sensitivity of the duration estimates},pdfauthor={Yuta Tsuji, Yuta Yamauchi, Naoto Wakatsuki, and Keiichi Zempo}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\renewcommand{\arraystretch}{1.20}
+\setlength{\emergencystretch}{1em}
+\newcommand{\blocktitle}[1]{\par\vspace{8pt}{\large\bfseries #1}\par}
+\begin{document}
+{\small\bfseries SUPPLEMENTARY MATERIAL\hfill Tsuji et al.}\par
+\vspace{6pt}\hrule
+\vspace{7pt}
+{\large\bfseries Within-source-type acoustic correlates of Japanese onomatopoeic descriptions of environmental sounds\par}
+Yuta Tsuji, Yuta Yamauchi, Naoto Wakatsuki, and Keiichi Zempo
+
+\blocktitle{Waveform coverage and response ratings}
+Of the 5,328 recordings with unique response sets, 4,354 matched the waveform inventory. A description met the rating criterion when its author reported a confidence score of at least 4 and other listeners gave the same description a mean acceptance score of at least 4. Both scales ranged from 1 to 5.
+
+\textbf{Table S1.} Waveform availability among recordings with unique response sets. Counts refer to recordings.
+\par\vspace{0pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Descriptions per recording & Matched & Unmatched & Total \\
+\midrule
+At least one met both thresholds & 4,354 & 0 & 4,354 \\
+None met both thresholds in the available ratings & 0 & 955 & 955 \\
+Acceptance ratings unavailable & 0 & 19 & 19 \\
+\midrule
+\textbf{Total} & \textbf{4,354} & \textbf{974} & \textbf{5,328} \\
+\bottomrule
+\end{tabular*}
+
+Two matched recordings lacked spectral records in the table used to define the common sample. Of the 79,845 responses to the 4,352 retained recordings, 13,083 met both rating thresholds. We used all 79,845 responses when estimating feature rates, giving each listener equal weight within a recording.
+
+\blocktitle{Sensitivity of the duration estimates}
+For each sample we estimated the difference in use rate per doubling of active duration within a source type. H1 adjusts for terminal level. H4 includes only recordings with one detected onset. We retained types with at least two eligible recordings in each model, recomputed type means, and assigned equal total weight to each type. The pointwise 95\% confidence intervals (CIs) use standard errors clustered by source type and a $t$ distribution with one fewer degree of freedom than the number of types.
+
+\textbf{Table S2.} Within-type differences in percentage points. Each count gives recordings / source types. The first row reports the primary estimates. The subsequent rows are post hoc analyses of overlapping samples.
+\par\vspace{0pt}
+{\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrcrrc@{}}
+\toprule
+& \multicolumn{3}{c}{\textbf{H1. Word-final sokuon}} & \multicolumn{3}{c}{\textbf{H4. Lengthening expression}} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Sample & Count & Estimate & 95\% CI & Count & Estimate & 95\% CI \\
+\midrule
+Primary & 4,352 / 102 & $-6.45$ & $[-8.54,-4.37]$ & 2,191 / 78 & $+10.35$ & $[5.74,14.96]$ \\
+\addlinespace[3pt]
+At most half unmatched & 4,153 / 96 & $-6.29$ & $[-8.48,-4.10]$ & 2,144 / 74 & $+9.82$ & $[4.95,14.68]$ \\
+All candidates retained & 829 / 29 & $-7.62$ & $[-14.32,-0.93]$ & 594 / 24 & $+12.27$ & $[1.96,22.59]$ \\
+At least one unmatched & 3,520 / 72 & $-6.14$ & $[-8.23,-4.06]$ & 1,597 / 54 & $+9.74$ & $[4.47,15.02]$ \\
+All matched recordings & 4,354 / 102 & $-6.10$ & $[-8.19,-4.01]$ & \multicolumn{3}{c}{H1 only} \\
+\bottomrule
+\end{tabular*}
+}
+
+\textbf{Type subsets.} For each type, the denominator was the number of recordings with unique response sets. Row 2 excludes six types with more than half of their candidates unmatched. Rows 3 and 4 use retained recordings from types with complete retention and types with at least one unmatched candidate, respectively. One type (\texttt{c4/phone3}) falls into neither group because all four candidates had waveforms and only three entered the primary sample.
+
+\textbf{Additional matched recordings.} Row 5 includes \texttt{b1/particl1/087} and \texttt{c4/phone3/042}. We measured their active duration and terminal level from the available waveforms and recomputed H1 with all 4,354 matched recordings.
+
+\textbf{Scope.} Both associations retained their directions across the subsets examined. The 974 unmatched recordings contributed annotations but no waveform measurements. The estimates therefore describe how response rates varied with duration among recordings with available waveforms.
+
+\vfill
+\hrule\vspace{2pt}
+{\footnotesize Reproduce Tables S1 and S2 with \texttt{sensitivity.py}. See \texttt{sensitivity.json} and \texttt{sensitivity.csv}.\hfill S1\par}
+\end{document}

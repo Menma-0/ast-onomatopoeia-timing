@@ -1,0 +1,10 @@
+sample,hypothesis,n_sounds,n_source_types,estimate_pp,ci95_low_pp,ci95_high_pp
+primary,H1,4352,102,-6.454822,-8.544302,-4.365342
+primary,H4,2191,78,10.351821,5.744822,14.958820
+at_most_half_unmatched,H1,4153,96,-6.290389,-8.478847,-4.101930
+at_most_half_unmatched,H4,2144,74,9.816165,4.950352,14.681977
+all_candidates_retained,H1,829,29,-7.622983,-14.315386,-0.930579
+all_candidates_retained,H4,594,24,12.272524,1.955449,22.589599
+types_with_unmatched_recordings,H1,3520,72,-6.144032,-8.225606,-4.062457
+types_with_unmatched_recordings,H4,1597,54,9.742872,4.466161,15.019583
+all_matched_recordings,H1,4354,102,-6.098949,-8.188977,-4.008922
