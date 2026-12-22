@@ -228,24 +228,20 @@ def duration_checks(d):
 
 
 def voicing_checks(d, planned, counts):
-    """Separate the sensitivity to the initial tokens from the archived extraction."""
+    """Change only the initial-consonant coding and refit H3 on the same spectral data."""
     work, x, w, sw, _ = design(d, ["low_ratio"], ["restricted_voicing"])
     labels = work["source_type"]
     beta, cov = fit(x, work["restricted_voicing"].to_numpy(), w, labels)
     current = report(beta, cov, 1, labels.nunique())
-    inputs = json.loads(Path(__file__).with_name("archived_h3.json").read_text())
-    historical = report([inputs["estimate"]], np.array([[inputs["se"]**2]]), 0,
-                        inputs["n_source_types"])
-    # Repeat the five-test adjustment with just the H3 test replaced.
-    for result in (current, historical):
-        family = {r["hypothesis"]: r["within"]["p"] for r in planned}
-        family["H3"] = result["p"]
-        result["holm_p"] = multipletests(list(family.values()), method="holm")[1][list(family).index("H3")]
+    # The other four tests stay fixed when we replace the H3 test.
+    family = {r["hypothesis"]: r["within"]["p"] for r in planned}
+    family["H3"] = current["p"]
+    adjusted = multipletests(list(family.values()), method="holm")[1]
+    current["holm_p"] = adjusted[list(family).index("H3")]
     return dict(n_responses=sum(counts[s][0] for s in work.sound_id),
                 n_recoded_initials=sum(counts[s][1] for s in work.sound_id),
                 added_tokens=sorted(PALATALIZED), current_within_sd=sw[0],
-                current_extraction_restricted_coding=current,
-                archived_extraction_restricted_coding_from_saved_coefficient=historical)
+                current_extraction_restricted_coding=current)
 
 
 def vowels(d, predictor):

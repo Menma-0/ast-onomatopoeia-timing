@@ -25,7 +25,7 @@ Repeat for the identifiers in `primary_sound_ids.json`, keeping the relative pat
 
 ## Reproduce
 
-The analyses were rerun with Python 3.14.5 and the package versions in `requirements.txt`. Run the commands from this directory. Supply the three local input directories and keep `archived_h3.json` beside `extend_analysis.py`.
+The analyses were rerun with Python 3.14.5 and the package versions in `requirements.txt`. Run the commands from this directory. Supply the three local input directories shown below.
 
 ```sh
 python -m venv .venv
@@ -109,17 +109,18 @@ These subsets overlap. The two subsets defined by complete retention and the pre
 - `duration_checks` uses all 4,352 recordings. It reports H1 after additional adjustment for log(1 + onset count), the duration–lengthening slope across all onset counts, and that slope after adjustment for log(1 + onset count). Each model includes both components of each predictor. These sensitivity checks have unadjusted two-sided p values and fall outside the five-test family.
 - `vowel_same_sample` reports exploratory centroid and dominant-peak models on the same 3,036 recordings in 92 types.
 
-### H3 sensitivity to coding and spectral extraction
+### H3 sensitivity to the coding of initial voiced obstruents
 
-The restricted rule counted initial `g`, `z`, `d`, `b`, `j`, `dz`, and `dʒ`. The full rule also counts the palatalized initials `gy`, `by`, `dy`, and `zy`, changing 820 of 79,845 response indicators. The primary extraction uses the 30 dB active segment. The script fits both coding rules to these measurements. For each sensitivity analysis it replaces only the H3 p value and applies Holm's method again to the five tests.
+Both fits use the same 4,352 recordings and the same low-frequency ratios measured over the active interval at the 30 dB threshold. The primary rule counts initial `g`, `z`, `d`, `b`, `j`, `dz`, `dʒ`, `gy`, `by`, `dy`, and `zy`. The restricted rule omits the last four initials from the set of voiced obstruents. This changes 820 of the 79,845 response indicators. All responses remain in the analysis.
 
-| Spectral extraction | Initial coding | Within-type estimate in percentage points per SD [95% CI] | Holm p |
-|---|---|---|---|
-| Loudness-normalized spectra | Restricted | +1.29 [0.16, 2.42] | 0.0514 |
-| 30 dB active segment | Restricted | +1.39 [0.25, 2.53] | 0.0342 |
-| 30 dB active segment | Full | +1.33 [0.24, 2.42] | 0.0344 |
+| Initial coding | Difference in percentage points per within-type SD [95% CI] | Holm-adjusted p |
+|---|---|---|
+| Full | +1.33 [0.24, 2.42] | 0.0344 |
+| Restricted | +1.39 [0.25, 2.53] | 0.0342 |
 
-The first row uses the archived coefficient and cluster-robust standard error in `archived_h3.json` from the October 2026 analysis. The archived summary cannot identify which processing differences account for the change in the adjusted p value because the recording-level spectral table was unavailable. The script recalculates the interval, two-sided t test, and Holm adjustment from those saved estimates. The last two rows use refits from the waveforms and annotations. The first two rows are in `voicing_checks` and the third is the H3 entry in `planned`.
+The script refits H3 under the restricted rule, substitutes its two-sided p value for the primary H3 p value, and reapplies Holm’s method across the five comparisons. See the H3 entry in `planned` and the `current_extraction_restricted_coding` entry in `voicing_checks` in `submission_results.json`.
+
+An earlier repository revision included a separate regression summary from a different spectral analysis. Its recording-level extraction procedure could not be reconstructed. The two estimates above isolate the coding choice using a single reproducible spectral measure.
 
 ### Figures
 
