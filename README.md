@@ -2,7 +2,7 @@
 
 This repository contains the analysis supplement for *Within-source-type acoustic correlates of Japanese onomatopoeic descriptions of environmental sounds*. It documents the waveform inventory, sample coverage, spectral reanalysis, and additional regression checks.
 
-[Supplementary Tables S1 and S2 (PDF)](AST_Supplement.pdf) report the rating audit and the sensitivity of the duration estimates to waveform coverage. See the [aggregate results](sensitivity.json), the [estimates and intervals](sensitivity.csv), and the [analysis script](sensitivity.py). The source for the typeset tables is [AST_Supplement.tex](AST_Supplement.tex).
+[Supplementary Tables S1–S5 (PDF)](AST_Supplement.pdf) cover response ratings (S1), waveform coverage (S2), differences between duration slopes (S3), terminal level and decay (S4), and shared response sets (S5). The [table source](AST_Supplement.tex), [rating and coverage audit](sensitivity.json), [coverage estimates](sensitivity.csv) and [reproduction script](sensitivity.py) accompany the additional analyses below.
 
 ## Inputs
 
@@ -21,7 +21,7 @@ sox -t raw -r 48000 -e signed-integer -b 16 -c 1 -L \
   -t wav -e signed-integer -b 16 wav/drysrc/a1/cherry1/001.wav
 ```
 
-Repeat for the identifiers in `primary_sound_ids.json`, keeping the relative paths. For Table S2, also prepare `b1/particl1/087.wav` and `c4/phone3/042.wav` in the same tree. The primary analyses and all results in Tables S1 and S2 can be reproduced with these 4,354 waveforms and the public annotations. Pass `wav/drysrc` as `--wav-root` in the commands below. Existing 48 kHz monaural PCM WAV files with this layout can be used directly.
+Repeat for the identifiers in `primary_sound_ids.json`, keeping the relative paths. For Table S2, also prepare `b1/particl1/087.wav` and `c4/phone3/042.wav` in the same tree. The primary analyses and all results in Tables S1–S4 can be reproduced with these 4,354 waveforms and the public annotations. Pass `wav/drysrc` as `--wav-root` in the commands below. Existing 48 kHz monaural PCM WAV files with this layout can be used directly.
 
 ## Reproduce
 
@@ -77,7 +77,9 @@ The second script writes `extended/submission_results.json` and `extended/sample
 
 ### Selection and coverage
 
-Okamoto et al. (DCASE 2020, Sect. 2.3) report 9,722 recordings in 6,024 acoustic classes. The public release contains 9,716 katakana files for 105 types. The reason for the six-file difference is undocumented. We formed 6,020 sets by matching ordered listener identifiers and written responses. Each of 692 shared sets was assigned to multiple recordings. These files do not distinguish the recording played to the listeners, so all 4,388 members were excluded. This includes the five files named only `.ono`. The types `b5/cap1`, `c4/clock2`, and `c4/phone2` contained only shared sets.
+Okamoto et al. (DCASE 2020, Sect. 2.3) report 9,722 recordings in 6,024 acoustic classes. The public release contains 9,716 katakana files for 105 types. The reason for the six-file difference is undocumented. We formed 6,020 sets by matching ordered listener identifiers and written responses. Each of 692 shared sets was assigned to multiple recordings. These files do not distinguish the recording played to the listeners, so we excluded all 4,388 members from the primary analysis. Table S5 adds eligible sets once each. This includes the five files named only `.ono`. The types `b5/cap1`, `c4/clock2`, and `c4/phone2` contained only shared sets.
+
+The 8,542 waveform identifiers match the list used in the editing-system training data. The [annotation documentation](https://github.com/KeisukeImoto/RWCPSSD_Onomatopoeia/blob/f5b652bec9d9efda02df883800b8621b8e9c08a4/README.md) describes collection of acceptance ratings for descriptions with confidence of at least 4. The mean acceptance cutoff of 4 is an additional training-data filter. Table S1 describes coverage in this inventory. The public audit reconstructs the match from ratings and the inventory without requiring the training data.
 
 Among the 5,328 recordings with unique response sets, the 4,354 with available waveforms were exactly the recordings with at least one description meeting both rating thresholds (Table S1). On a scale from 1 to 5, self-reported confidence was at least 4 and the mean acceptance rating given by other listeners for the same description was at least 4. We computed the mean over all available ratings for each response without rounding. Of the 974 unmatched recordings, 955 had an acceptance file but no qualifying response and 19 lacked an acceptance file. These 19 recordings are a separate group in Table S1.
 
@@ -98,6 +100,23 @@ The denominator for each type is the number of candidate recordings with unique 
 | `all_matched_recordings` | Add the two matched exclusions to the H1 model only. |
 
 These subsets overlap. The two subsets defined by complete retention and the presence of unmatched recordings together omit one type, `c4/phone3`, because its four candidates had waveforms and three entered the primary sample. The post hoc checks examine the sensitivity of the estimates to sample composition. The 974 unmatched recordings contribute only annotations, so their duration slopes remain unknown.
+
+### Duration contrasts and sensitivity checks (Tables S3–S5)
+
+Run these scripts after creating the primary feature table. The first uses the feature table and checks the fitted slopes against the regression results. The second reads the primary waveforms. The last needs the additional 4,188 waveforms in shared sets and their Japanese and phoneme annotations. Preparing all 8,542 identifiers in `waveform_ids.txt` covers every analysis.
+
+```sh
+python duration_contrasts.py --features timing/timing_sound_features.csv --results extended/submission_results.json --out extended
+python terminal_decay.py --features timing/timing_sound_features.csv --wav-root /path/to/wav/drysrc --out extended
+python shared_sets.py --features timing/timing_sound_features.csv --jp-root /path/to/katakana/drysrc --en-root /path/to/phonemes/drysrc --wav-root /path/to/wav/drysrc --processes 4 --out extended
+```
+
+- [Table S3 and the first row of Table S4](duration_contrasts.json) report percentage points per doubling. Each comparison uses a single regression with equal total weight per source type. Multiply each log-duration coefficient by 100 times the natural logarithm of 2 divided by its own predictor SD. For the difference, subtract the between-type slope from the within-type slope. Its variance is the sum of the variances minus twice their covariance, calculated on this common scale. Source-type clusters give pointwise t intervals with G−1 degrees of freedom. The two post hoc contrasts have unadjusted two-sided p values. The ratios use the unrounded magnitudes. The sensitivity fit removes both terminal-level terms from H1.
+- [Table S4, rows 2 and 3](terminal_decay.json) compares H2 fits on 3,431 recordings from 81 types, each adjusting for log duration within and between types. Decay is the negative least-squares slope of frame levels in dB against time in seconds. Use centers in the final fifth of the active interval. Positive values denote a decline. We excluded 919 recordings with fewer than three centers and two singletons. Frame smoothing and the omission of short sounds limit what the result says about abrupt cutoffs. The two models describe different acoustic measures.
+- [Table S5](shared_sets.json) counts a shared response set once. Of 692 sets, 640 had all waveforms, five had only some and 47 had none. All sets fall within a single type. Compute the natural log of the arithmetic mean duration in seconds and the arithmetic mean terminal level in dB across available members. H4 requires one onset in every available member. Retain types with at least two observations after applying the relevant model restriction. We used 643 shared sets in H1 and 403 in H4. Pooling approximates the unknown representative recording. The five hidden annotation files belong to the five partially matched sets.
+
+These analyses are exploratory. The additional contrasts and sensitivity checks do not change the Holm family of five within-type tests. H5 was suggested by the same corpus used to estimate the association.
+
 
 ### Regression results
 
@@ -131,7 +150,7 @@ python render_fig1.py --features timing/timing_sound_features.csv --wav-root /pa
 python render_estimates.py --timing timing --results extended/submission_results.json --out figures
 ```
 
-Figure 1 shows two whistles selected to illustrate contrasting active durations. Each scatterplot uses its own set of eligible recordings, type means, and listener-averaged rates. The H1 line holds terminal level at the type mean. Figure 2 expresses trim sensitivity and fractional logit estimates per baseline within-type SD specific to each outcome. Figure 3 shows the omission estimates. Figure 4 uses pointwise and Bonferroni simultaneous intervals, with orange squares identifying H1 and H4.
+Figure 1 shows two whistles selected to illustrate contrasting active durations. Each scatterplot uses its own eligible recordings, type means and listener-averaged rates. The H1 line holds terminal level at the type mean. Figure 2 shows percentage points per doubling of active duration. Each trimming threshold uses its own SD to undo predictor scaling before conversion. For fractional logit, the bottom row gives the average derivative with respect to log-base-2 duration, evaluated at the observed predictors. Figure 3 omits one type at a time and uses the same units. Figure 4 puts all five slopes on a common dimensionless scale in outcome SDs per predictor SD. The Bonferroni simultaneous intervals are more conservative than the Holm tests. For H3 the simultaneous interval includes zero even though the Holm-adjusted p value is 0.0344.
 
 ### Scope of the analysis
 

@@ -36,9 +36,9 @@ def sensitivity(directory,timing,supp):
         vals = []
         for name in ("baseline","trim_25dB","trim_35dB"):
             fit = scenarios[name][key]
-            vals.append([fit[k]*100*base/fit["scale"] for k in ("estimate","low","high")])
+            vals.append([fit[k]*100*np.log(2)/fit["scale"] for k in ("estimate","low","high")])
         fit = next(row for row in supp["fractional"] if row["hypothesis"]==key)
-        vals.append([fit[k]*100 for k in ("average_partial_effect","ci95_low","ci95_high")])
+        vals.append([fit[k]*100*np.log(2)/base for k in ("average_partial_effect","ci95_low","ci95_high")])
         center,lo,hi=np.array(vals).T
         color=ORANGE if index else BLACK
         ax.errorbar(center,np.arange(3,-1,-1)+(.135 if not index else -.135),
@@ -46,8 +46,8 @@ def sensitivity(directory,timing,supp):
                     mfc=color if index else "white",mec=color,ms=5.3,mew=1.05,lw=1.25,
                     capsize=3,zorder=4,label=OUT[index])
     ax.set(yticks=[3,2,1,0],yticklabels=["30 dB (baseline)","25 dB trim","35 dB trim","Fractional logit"],
-           xticks=range(-6,9,2),xlim=(-6.15,9),ylim=(-.52,3.52))
-    ax.set_xlabel("Use-rate difference per baseline SD (percentage points)",fontsize=9.4)
+           xticks=range(-10,16,5),xlim=(-10.8,16.5),ylim=(-.52,3.52))
+    ax.set_xlabel("Slope per doubling of duration (percentage points)",fontsize=9.4)
     ax.tick_params(axis="y",labelsize=9.2)
     fig.legend(loc="upper center",bbox_to_anchor=(.56,1.005),ncol=2,frameon=False,
                fontsize=9.9,handlelength=1.5,handletextpad=.4,columnspacing=1.3)

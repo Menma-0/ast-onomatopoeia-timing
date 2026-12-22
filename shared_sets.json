@@ -1,0 +1,78 @@
+{
+  "units": "Within-type percentage points per doubling of active duration",
+  "interval": "95% CI with CR1 standard errors clustered by source type and t(G-1)",
+  "pooling": "One row per set, log of mean duration (s), mean terminal level (dB). H4 requires one detected onset in every matched waveform.",
+  "coverage": {
+    "shared_files": 4388,
+    "shared_sets": 692,
+    "matched_files": 4188,
+    "sets_with_waveforms": 645,
+    "complete_sets": 640,
+    "partial_sets": 5,
+    "sets_without_waveforms": 47
+  },
+  "primary": {
+    "H1": {
+      "before_type_filter": {
+        "observations": 4352,
+        "shared_sets": 0,
+        "source_types": 102
+      },
+      "observations": 4352,
+      "shared_sets": 0,
+      "unique_recordings": 4352,
+      "waveforms": 4352,
+      "source_types": 102,
+      "estimate_pp": -6.454822115209657,
+      "ci95_low_pp": -8.544302432535256,
+      "ci95_high_pp": -4.365341797884059
+    },
+    "H4": {
+      "before_type_filter": {
+        "observations": 2196,
+        "shared_sets": 0,
+        "source_types": 83
+      },
+      "observations": 2191,
+      "shared_sets": 0,
+      "unique_recordings": 2191,
+      "waveforms": 2191,
+      "source_types": 78,
+      "estimate_pp": 10.3518213664404,
+      "ci95_low_pp": 5.74482245543872,
+      "ci95_high_pp": 14.95882027744208
+    }
+  },
+  "primary_plus_shared": {
+    "H1": {
+      "before_type_filter": {
+        "observations": 4997,
+        "shared_sets": 645,
+        "source_types": 105
+      },
+      "observations": 4995,
+      "shared_sets": 643,
+      "unique_recordings": 4352,
+      "waveforms": 8340,
+      "source_types": 103,
+      "estimate_pp": -6.5759429346422245,
+      "ci95_low_pp": -8.71409226127636,
+      "ci95_high_pp": -4.437793608008089
+    },
+    "H4": {
+      "before_type_filter": {
+        "observations": 2599,
+        "shared_sets": 403,
+        "source_types": 83
+      },
+      "observations": 2594,
+      "shared_sets": 403,
+      "unique_recordings": 2191,
+      "waveforms": 4717,
+      "source_types": 78,
+      "estimate_pp": 11.598463213211556,
+      "ci95_low_pp": 7.200933744949345,
+      "ci95_high_pp": 15.995992681473764
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "measure": "Negative dB/s slope of RMS levels at frame centers in the final fifth",
+  "adjustment": "Within- and between-type log active duration, 30 dB threshold",
+  "interval": "Pointwise 95% CI, CR1 by source type, t with G-1 df",
+  "outcome": "Word-final sokuon rate, percentage points",
+  "primary_sounds": 4352,
+  "primary_types": 102,
+  "excluded_fewer_than_three_centers": 919,
+  "excluded_singleton_sounds": 2,
+  "n_sounds": 3431,
+  "n_source_types": 81,
+  "within": {
+    "sd_db_per_s": 118.71474048288427,
+    "pp_per_sd": {
+      "estimate": 0.694532349959314,
+      "low": -0.3885958318750743,
+      "high": 1.7776605317937024
+    },
+    "pp_per_100_db_per_s": {
+      "estimate": 0.5850430596354195,
+      "low": -0.327335788541862,
+      "high": 1.497421907812701
+    }
+  },
+  "between": {
+    "sd_db_per_s": 109.86170259767916,
+    "pp_per_sd": {
+      "estimate": 0.82532409877319,
+      "low": -4.294417654082341,
+      "high": 5.945065851628721
+    },
+    "pp_per_100_db_per_s": {
+      "estimate": 0.751239129977424,
+      "low": -3.9089305486269255,
+      "high": 5.411408808581774
+    }
+  },
+  "matched_terminal_level": {
+    "measure": "Terminal RMS level relative to the active interval in dB",
+    "within": {
+      "sd_db": 3.879305441732078,
+      "pp_per_sd": {
+        "estimate": -1.9022868358963434,
+        "low": -3.113381128894006,
+        "high": -0.6911925428986807
+      },
+      "pp_per_db": {
+        "estimate": -0.49036789303370454,
+        "low": -0.8025614831462993,
+        "high": -0.17817430292110975
+      }
+    },
+    "between": {
+      "sd_db": 6.972559995033763,
+      "pp_per_sd": {
+        "estimate": 4.876423560228451,
+        "low": 1.30045873868352,
+        "high": 8.452388381773382
+      },
+      "pp_per_db": {
+        "estimate": 0.6993734817200147,
+        "low": 0.1865109428401875,
+        "high": 1.212236020599842
+      }
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "units": "Percentage points per doubling of active duration",
+  "interval": "Pointwise 95% CI with type-clustered CR1 covariance and t(G-1)",
+  "H1": {
+    "outcome": "sokuon",
+    "predictors": [
+      "log_duration_30",
+      "terminal_30"
+    ],
+    "n_sounds": 4352,
+    "n_source_types": 102,
+    "within": {
+      "estimate": -6.454822115209702,
+      "low": -8.544302432535314,
+      "high": -4.36534179788409,
+      "se": 1.0533082934190414
+    },
+    "between": {
+      "estimate": -16.02021989901148,
+      "low": -19.248066023969034,
+      "high": -12.792373774053925,
+      "se": 1.6271591864765507
+    },
+    "covariance": -0.0958506542258242,
+    "within_minus_between": {
+      "estimate": 9.565397783801778,
+      "low": 5.623405974554592,
+      "high": 13.507389593048964,
+      "se": 1.9871604584361102,
+      "two_sided_p_unadjusted": 5.2085717245352e-06
+    },
+    "absolute_ratio": 0.40291719813458954
+  },
+  "H4": {
+    "outcome": "long",
+    "predictors": [
+      "log_duration_30"
+    ],
+    "n_sounds": 2191,
+    "n_source_types": 78,
+    "within": {
+      "estimate": 10.351821366440424,
+      "low": 5.744822455438716,
+      "high": 14.958820277442133,
+      "se": 2.3136164428167576
+    },
+    "between": {
+      "estimate": 18.069685459184186,
+      "low": 15.272412625238518,
+      "high": 20.86695829312985,
+      "se": 1.4047792388677052
+    },
+    "covariance": 0.043676077416367254,
+    "within_minus_between": {
+      "estimate": -7.717864092743762,
+      "low": -13.075364887202031,
+      "high": -2.360363298285492,
+      "se": 2.690515489565719,
+      "two_sided_p_unadjusted": 0.005318815078873333
+    },
+    "absolute_ratio": 0.5728833182969966
+  },
+  "H1_without_terminal_level": {
+    "outcome": "sokuon",
+    "predictors": [
+      "log_duration_30"
+    ],
+    "n_sounds": 4352,
+    "n_source_types": 102,
+    "within": {
+      "estimate": -7.061578354573265,
+      "low": -9.066029183775123,
+      "high": -5.057127525371406,
+      "se": 1.0104448769593166
+    },
+    "between": {
+      "estimate": -12.51833666371885,
+      "low": -13.87821190386319,
+      "high": -11.15846142357451,
+      "se": 0.6855139321401095
+    },
+    "covariance": -0.15938892203061336,
+    "within_minus_between": {
+      "estimate": 5.456758309145585,
+      "low": 2.788137923499972,
+      "high": 8.125378694791198,
+      "se": 1.34525315260465
+    },
+    "absolute_ratio": 0.5640987732051829
+  }
+}

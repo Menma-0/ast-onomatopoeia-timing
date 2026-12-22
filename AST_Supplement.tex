@@ -2,7 +2,7 @@
 \usepackage[margin=21mm,top=18mm,bottom=19mm]{geometry}
 \usepackage{amsmath,booktabs,tabularx,graphicx}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Waveform coverage and sensitivity of the duration estimates},pdfauthor={Yuta Tsuji, Yuta Yamauchi, Naoto Wakatsuki, and Keiichi Zempo}}
+\hypersetup{pdftitle={Duration contrasts, waveform coverage and sensitivity analyses},pdfauthor={Yuta Tsuji, Yuta Yamauchi, Naoto Wakatsuki, and Keiichi Zempo}}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6.5pt}
@@ -67,4 +67,60 @@ All matched recordings & 4,354 / 102 & $-6.10$ & $[-8.19,-4.01]$ & \multicolumn{
 \vfill
 \hrule\vspace{2pt}
 {\footnotesize Reproduce Tables S1 and S2 with \texttt{sensitivity.py}. See \texttt{sensitivity.json} and \texttt{sensitivity.csv}.\hfill S1\par}
+\newpage
+{\small\bfseries SUPPLEMENTARY MATERIAL\hfill Tsuji et al.}\par
+\vspace{6pt}\hrule
+
+\blocktitle{Comparing the duration slopes}
+We fitted the within-type (W) and between-type (B) terms together. For each term, we multiplied the estimated slope by $100\ln(2)/\sigma$, where $\sigma$ is the corresponding SD of log duration. The resulting slopes $b_\mathrm{W}$ and $b_\mathrm{B}$ give percentage points per doubling of duration and of type geometric mean duration, respectively. H1 holds terminal level constant. H4 uses single-onset recordings.
+
+\textbf{Table S3.} Post hoc contrasts of the slopes in Table~4. The two-sided $p$ values test $b_\mathrm{W}-b_\mathrm{B}=0$. The magnitude ratios are descriptive. The contrasts are separate from the five Holm-adjusted tests.
+\par\vspace{0pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrccr@{}}
+\toprule
+Outcome & W & B & W $-$ B & 95\% CI for W $-$ B & $p$ & $|\mathrm{W}/\mathrm{B}|$ \\
+\midrule
+H1\quad Word-final sokuon & $-6.45$ & $-16.02$ & $+9.57$ & $[5.62,13.51]$ & $<0.0001$ & 40\% \\
+H4\quad Lengthening expression & $+10.35$ & $+18.07$ & $-7.72$ & $[-13.08,-2.36]$ & $0.0053$ & 57\% \\
+\bottomrule
+\end{tabular*}
+
+We calculated the variance of each difference as $\mathrm{Var}(b_\mathrm{W})+\mathrm{Var}(b_\mathrm{B})-2\,\mathrm{Cov}(b_\mathrm{W},b_\mathrm{B})$ using the source-type-clustered covariance matrix. In Tables S3--S5 each type has the same total weight. All intervals are pointwise 95\% CIs based on $t$ with the number of types minus one degrees of freedom.
+
+\blocktitle{Terminal level and decay}
+We refitted H1 without either terminal-level term. For H2 we fitted two separate models on the same subset, one with terminal level and one with decay rate. Both H2 models adjust for within- and between-type log duration.
+
+\textbf{Table S4.} Sensitivity of the word-final sokuon rate in percentage points per stated increment. Counts give recordings / types. A positive decay rate denotes a decline in level.
+\par\vspace{0pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrcc@{}}
+\toprule
+Predictor & Increment & Count & W [95\% CI] & B [95\% CI] \\
+\midrule
+H1\quad Duration alone & Doubling & 4,352 / 102 & $-7.06~[-9.07,-5.06]$ & $-12.52~[-13.88,-11.16]$ \\
+H2\quad Terminal level & 1 dB & 3,431 / 81 & $-0.49~[-0.80,-0.18]$ & $+0.70~[0.19,1.21]$ \\
+H2\quad Decay rate & 100 dB/s & 3,431 / 81 & $+0.59~[-0.33,1.50]$ & $+0.75~[-3.91,5.41]$ \\
+\bottomrule
+\end{tabular*}
+
+We used the negative least-squares slope of frame RMS level in dB against time in seconds for frame centers in the last fifth of the 30-dB active interval. Rising tails retained negative rates. The 2,048-sample windows at 48~kHz, spaced 512 samples apart and zero-padded at file boundaries, smooth rapid changes near the cutoff. We excluded 919 recordings with fewer than three frame centers in this interval and two more from types with only one eligible recording. The resulting sample underrepresents short sounds.
+
+\blocktitle{Counting each shared response set once}
+Of the 692 shared sets, 640 had waveforms for every member, five for some members, and 47 for none. Each set belonged to one source type. We used 4,188 waveforms from 645 sets, averaging duration in seconds before taking its logarithm and averaging terminal level in dB. We counted each set of responses once. These means approximate the acoustic properties of the unidentified recording heard by the listeners.
+
+\textbf{Table S5.} Within-type differences per doubling in percentage points after adding shared sets. H4 requires one detected onset in every available waveform of a set. Each row includes only types with at least two eligible observations.
+\par\vspace{0pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrc@{}}
+\toprule
+Outcome & Singletons & Shared sets & Total & Types & W [95\% CI] \\
+\midrule
+H1\quad Word-final sokuon & 4,352 & 643 & 4,995 & 103 & $-6.58~[-8.71,-4.44]$ \\
+H4\quad Lengthening expression & 2,191 & 403 & 2,594 & 78 & $+11.60~[7.20,16.00]$ \\
+\bottomrule
+\end{tabular*}
+
+H1 began with 4,997 observations across 105 types and H4 with 2,599 across 83 types. The type restriction removed two shared sets for H1 and five singletons for H4. We recomputed type means and weights after these exclusions.
+
+\vfill
+\hrule\vspace{2pt}
+{\footnotesize Reproduce Tables S3--S5 with \texttt{duration\_contrasts.py}, \texttt{terminal\_decay.py} and \texttt{shared\_sets.py}.\hfill S2\par}
 \end{document}
