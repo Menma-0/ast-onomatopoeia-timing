@@ -1,4 +1,4 @@
-"""Render Figs. 2-4 using the model outputs, without distributing individual responses."""
+"""Render R7 Figs. S2–S4 in English and Japanese from the model outputs."""
 import argparse
 import json
 from pathlib import Path
@@ -10,11 +10,14 @@ import numpy as np
 import pandas as pd
 from scipy.stats import t
 
+from figure_style import setup_japanese
+
 BLACK, GRAY, ORANGE = "#1c1d1f", "#d2d2d2", "#d56416"
-OUT = ["Word-final sokuon", "Lengthening expression"]
+OUTCOMES = {False: ["語末促音", "長音表現"], True: ["Word-final sokuon", "Lengthening expression"]}
 matplotlib.rcParams.update({"pdf.fonttype":42,"font.family":"DejaVu Sans","font.size":9,
     "text.color":BLACK,"axes.edgecolor":BLACK,"axes.labelcolor":BLACK,
     "axes.linewidth":1.15,"xtick.color":BLACK,"ytick.color":BLACK,"savefig.facecolor":"white"})
+
 
 def frame(ax, vertical=True):
     ax.spines[["top","right"]].set_visible(False)
@@ -25,7 +28,7 @@ def frame(ax, vertical=True):
     ax.grid(axis="x" if vertical else "both",color=GRAY,lw=.65)
     ax.set_axisbelow(True)
 
-def sensitivity(directory,timing,supp):
+def sensitivity(directory,timing,supp,en):
     fig = plt.figure(figsize=(5.12,3.22))
     ax = fig.add_axes([.25,.19,.732,.682])
     frame(ax)
@@ -44,17 +47,20 @@ def sensitivity(directory,timing,supp):
         ax.errorbar(center,np.arange(3,-1,-1)+(.135 if not index else -.135),
                     xerr=[center-lo,hi-center],color=color,fmt="s" if index else "o",
                     mfc=color if index else "white",mec=color,ms=5.3,mew=1.05,lw=1.25,
-                    capsize=3,zorder=4,label=OUT[index])
-    ax.set(yticks=[3,2,1,0],yticklabels=["30 dB (baseline)","25 dB trim","35 dB trim","Fractional logit"],
+                    capsize=3,zorder=4,label=OUTCOMES[en][index])
+    labels = (["30 dB (baseline)", "25 dB trim", "35 dB trim", "Fractional logit"] if en else
+              ["30 dB（基準）","25 dBで抽出","35 dBで抽出","フラクショナル\nロジット"])
+    ax.set(yticks=[3,2,1,0], yticklabels=labels,
            xticks=range(-10,16,5),xlim=(-10.8,16.5),ylim=(-.52,3.52))
-    ax.set_xlabel("Slope per doubling of duration (percentage points)",fontsize=9.4)
+    ax.set_xlabel("Slope per doubling of active duration (percentage points)" if en else
+                  "活動区間長が2倍のときの使用率の差（ポイント）",fontsize=9.4)
     ax.tick_params(axis="y",labelsize=9.2)
     fig.legend(loc="upper center",bbox_to_anchor=(.56,1.005),ncol=2,frameon=False,
                fontsize=9.9,handlelength=1.5,handletextpad=.4,columnspacing=1.3)
-    fig.savefig(directory/"fig2.pdf",metadata={"CreationDate":None})
+    fig.savefig(directory/"figS2.pdf",metadata={"CreationDate":None})
     plt.close(fig)
 
-def influence(directory,omissions,supp):
+def influence(directory,omissions,supp,en):
     fig,(main,delta)=plt.subplots(2,1,sharex=True,figsize=(5.1,4.54),
                                  gridspec_kw={"height_ratios":[3,1]})
     fig.subplots_adjust(left=.16,bottom=.135,right=.98,top=.98,hspace=.105)
@@ -67,27 +73,33 @@ def influence(directory,omissions,supp):
     delta.set_ylim(-1.06,1.23)
     delta.set_yticks([-1,0,1])
     delta.axhline(0,c=BLACK,lw=1.2)
-    main.set_ylabel("Difference per doubling (pp)",fontsize=10.5)
-    delta.set_ylabel("Change from\nfull fit (pp)",fontsize=9.7)
-    delta.set_xlabel("Number of sounds in omitted source type",fontsize=10.5)
+    main.set_ylabel("Difference per doubling (pp)" if en else "2倍あたりの差（ポイント）",fontsize=10.5)
+    delta.set_ylabel("Change from\nfull fit (pp)" if en else "除外前との差\n（ポイント）",fontsize=9.7)
+    delta.set_xlabel("Number of sounds in omitted source type" if en else "除外した音源種の録音数",fontsize=10.5)
     for n,h in enumerate(("H1","H4")):
         rows=omissions[omissions.hypothesis==h]
         slope=next(r for r in supp["planned"] if r["hypothesis"]==h)["doubling"]["estimate"]
         assert np.allclose(rows.pp_per_doubling-rows.change_pp,slope)
         main.axhline(slope,c=BLACK,lw=1.25)
         extreme=rows.loc[rows.change_pp.abs().idxmax()]
+        marker = "s" if n else "o"
+        edge = "#909090" if n else "#505050"
         for a,key in [(main,"pp_per_doubling"),(delta,"change_pp")]:
-            a.scatter(rows.omitted_sounds,rows[key],s=16,facecolor="white",
-                      edgecolor="#888888",linewidths=.85,zorder=3)
-            a.scatter(extreme.omitted_sounds,extreme[key],s=40,facecolor=ORANGE,
-                      edgecolor=BLACK,linewidths=1.05,zorder=4)
-        main.text(99,11.65 if n else -7.65,OUT[n],va="center",ha="right",fontsize=10.5)
-    fig.savefig(directory/"fig3.pdf",metadata={"CreationDate":None})
+            a.scatter(rows.omitted_sounds,rows[key],s=12 if n else 16,marker=marker,
+                      facecolor="white",edgecolor=edge,linewidths=.85,zorder=3)
+            a.scatter(extreme.omitted_sounds,extreme[key],s=36 if n else 40,marker=marker,facecolor=ORANGE,
+                      edgecolor=BLACK,linewidths=1.05,zorder=4,clip_on=False)
+        delta.annotate(extreme.omitted_source, (extreme.omitted_sounds,extreme.change_pp),
+                       xytext=(8,-2) if n else (-7,5), textcoords="offset points",
+                       va="center",ha="left" if n else "right",fontsize=9.6,
+                       bbox=dict(facecolor="white",edgecolor="none",pad=.25),zorder=5)
+        main.text(99,11.65 if n else -7.65,OUTCOMES[en][n],va="center",ha="right",fontsize=10.5)
+    fig.savefig(directory/"figS3.pdf",metadata={"CreationDate":None})
     plt.close(fig)
 
-def forest(directory,supp):
+def forest(directory,supp,en):
     fig = plt.figure(figsize=(5.1,4.54))
-    ax = fig.add_axes([.395,.14,.59,.745])
+    ax = fig.add_axes([.43,.14,.555,.745] if en else [.395,.14,.59,.745])
     frame(ax)
     ax.axvline(0,color=BLACK,lw=1.15,linestyle=(0,(2,2)),zorder=2)
     for i,r in enumerate(supp["planned"]):
@@ -101,18 +113,21 @@ def forest(directory,supp):
         ax.errorbar(estimate,y,xerr=[[estimate-w["low"]/sd],[w["high"]/sd-estimate]],
                     color=BLACK,fmt="s" if timing else "o",mfc=ORANGE if timing else "white",
                     mec=BLACK,mew=1.15,ms=6,lw=1.25,capsize=3,zorder=5)
-    labels=["Word-final sokuon\n× active duration","Word-final sokuon\n× terminal level",
-            "Initial voiced obstruent\n× low-frequency ratio","Lengthening expression\n× active duration",
-            "Mora count\n× onset count"]
+    labels = (["Word-final sokuon\n× ln(active duration)", "Word-final sokuon\n× terminal level",
+               "Initial voiced obstruent\n× low-frequency energy ratio", "Lengthening expression\n× ln(active duration)",
+               "Mora count\n× ln(1 + onset count)"] if en else
+              ["語末促音\n× ln(活動区間長)","語末促音\n× 終端レベル",
+            "語頭有声阻害音\n× 低域エネルギー比","長音表現\n× ln(活動区間長)",
+            "モーラ数\n× ln(1 + オンセット数)"])
     ax.set(yticks=list(range(4,-1,-1)),yticklabels=labels,ylim=(-.55,4.55),xlim=(-.34,.64))
     ax.tick_params(axis="y",labelsize=10,pad=6)
-    ax.set_xlabel("Standardized within-type estimate",fontsize=10.1)
-    fig.legend(handles=[Line2D([],[],color=GRAY,lw=7,label="Simultaneous CI"),
-        Line2D([],[],color=BLACK,marker="o",mfc="white",label="95% CI"),
-        Line2D([],[],color=BLACK,marker="s",mfc=ORANGE,ls="none",label="H1 and H4")],
+    ax.set_xlabel("Standardized within-type slope" if en else "音源種内の傾き（標準化）",fontsize=10.1)
+    fig.legend(handles=[Line2D([],[],color=GRAY,lw=7,label="Simultaneous CI" if en else "同時信頼区間"),
+        Line2D([],[],color=BLACK,marker="o",mfc="white",label="95% CI" if en else "95%信頼区間"),
+        Line2D([],[],color=BLACK,marker="s",mfc=ORANGE,ls="none",label="H1 and H4" if en else "H1とH4")],
         loc="upper center",bbox_to_anchor=(.55,1.0),ncol=3,frameon=False,fontsize=9.7,
         handlelength=1.2,handletextpad=.48,columnspacing=1.05)
-    fig.savefig(directory/"fig4.pdf",metadata={"CreationDate":None})
+    fig.savefig(directory/"figS4.pdf",metadata={"CreationDate":None})
     plt.close(fig)
 
 if __name__ == "__main__":
@@ -124,6 +139,11 @@ if __name__ == "__main__":
     args.out.mkdir(exist_ok=True,parents=True)
     timing=json.loads((args.timing/"timing_reanalysis.json").read_text())
     results=json.loads(args.results.read_text())
-    sensitivity(args.out,timing,results)
-    influence(args.out,pd.read_csv(args.timing/"leave_one_type_out.csv"),results)
-    forest(args.out,results)
+    omissions = pd.read_csv(args.timing/"leave_one_type_out.csv")
+    for en, out in [(True, args.out/"en"), (False, args.out)]:
+        if not en:
+            setup_japanese()
+        out.mkdir(exist_ok=True, parents=True)
+        sensitivity(out, timing, results, en)
+        influence(out, omissions, results, en)
+        forest(out, results, en)

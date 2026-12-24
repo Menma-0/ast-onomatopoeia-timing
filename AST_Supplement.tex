@@ -1,44 +1,50 @@
 \documentclass[10pt,a4paper]{article}
 \usepackage[margin=21mm,top=18mm,bottom=19mm]{geometry}
 \usepackage{amsmath,booktabs,tabularx,graphicx}
-\usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Duration contrasts, waveform coverage and sensitivity analyses},pdfauthor={Yuta Tsuji, Yuta Yamauchi, Naoto Wakatsuki, and Keiichi Zempo}}
+\usepackage{fontspec}
+\IfFontExistsTF{Hiragino Mincho ProN}
+  {\newfontfamily\kana[Scale=0.94]{Hiragino Mincho ProN}}
+  {\newfontfamily\kana[Scale=0.94]{HaranoAjiMincho-Regular.otf}}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Sound duration and Japanese onomatopoeia within and across source types (supplementary material)},pdfauthor={Yuta Tsuji, Yuta Yamauchi, Naoto Wakatsuki, and Keiichi Zempo}}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{6.5pt}
-\renewcommand{\arraystretch}{1.20}
+\setlength{\parskip}{4.5pt}
+\renewcommand{\arraystretch}{1.16}
 \setlength{\emergencystretch}{1em}
-\newcommand{\blocktitle}[1]{\par\vspace{8pt}{\large\bfseries #1}\par}
+\newcommand{\blocktitle}[1]{\par\vspace{6pt}{\large\bfseries #1}\par}
 \begin{document}
 {\small\bfseries SUPPLEMENTARY MATERIAL\hfill Tsuji et al.}\par
 \vspace{6pt}\hrule
 \vspace{7pt}
-{\large\bfseries Within-source-type acoustic correlates of Japanese onomatopoeic descriptions of environmental sounds\par}
+{\large\bfseries Sound duration and Japanese onomatopoeia within and across source types\par}
 Yuta Tsuji, Yuta Yamauchi, Naoto Wakatsuki, and Keiichi Zempo
 
 \blocktitle{Waveform coverage and response ratings}
-Of the 5,328 recordings with unique response sets, 4,354 matched the waveform inventory. A description met the rating criterion when its author reported a confidence score of at least 4 and other listeners gave the same description a mean acceptance score of at least 4. Both scales ranged from 1 to 5.
+We grouped the 9,716 Japanese annotation files in RWCP-SSD-Onomatopoeia by the ordered sequence of listener IDs and spellings. For the 5,328 sets unique to one recording, we compared response ratings with waveform availability in our local copy of RWCP-SSD (Table~S1). A description met the rating criterion when its author reported a confidence score of at least 4 and other listeners gave the same description a mean acceptance score of at least 4. Both scales ranged from 1 to 5.
 
 \textbf{Table S1.} Waveform availability among recordings with unique response sets. Counts refer to recordings.
 \par\vspace{0pt}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
-Descriptions per recording & Matched & Unmatched & Total \\
+Response ratings and file availability & Matched & Unmatched & Total \\
 \midrule
 At least one met both thresholds & 4,354 & 0 & 4,354 \\
-None met both thresholds in the available ratings & 0 & 955 & 955 \\
-Acceptance ratings unavailable & 0 & 19 & 19 \\
+Acceptance file present, no qualifying response recorded & 0 & 955 & 955 \\
+Acceptance file absent & 0 & 19 & 19 \\
 \midrule
 \textbf{Total} & \textbf{4,354} & \textbf{974} & \textbf{5,328} \\
 \bottomrule
 \end{tabular*}
 
-Two matched recordings lacked spectral records in the table used to define the common sample. Of the 79,845 responses to the 4,352 retained recordings, 13,083 met both rating thresholds. We used all 79,845 responses when estimating feature rates, giving each listener equal weight within a recording.
+We used the unrounded mean of the available acceptance ratings and required at least one such rating. Among the 974 unmatched recordings, some responses with confidence of at least 4 lacked an acceptance rating. This affected 76 of 955 recordings with an acceptance file (94 responses) and one of 19 without a file (one response). We left these 95 responses to 77 recordings unclassified. No response to the remaining 897 recordings met both thresholds.
+
+Of the 4,354 matched recordings, 4,352 had entries in the spectral table. Of 79,845 responses by 623 listeners to these recordings, 13,083 (16.4\%) met both thresholds. We included all responses (26,301 listener--recording pairs with three each and 157 with six each), weighting listeners equally within recordings.
 
 \blocktitle{Sensitivity of the duration estimates}
-For each sample we estimated the difference in use rate per doubling of active duration within a source type. H1 adjusts for terminal level. H4 includes only recordings with one detected onset. We retained types with at least two eligible recordings in each model, recomputed type means, and assigned equal total weight to each type. The pointwise 95\% confidence intervals (CIs) use standard errors clustered by source type and a $t$ distribution with one fewer degree of freedom than the number of types.
+For each sample we estimated the difference in use rate per doubling of active duration within a source type. H1 adjusts for terminal level. H4 includes only recordings with one detected onset. We retained types with at least two eligible recordings in each model, recomputed type means, and assigned equal total weight to each type. Pointwise 95\% confidence intervals (CIs) use standard errors clustered by source type and a $t$ distribution with $G-1$ degrees of freedom for $G$ types.
 
-\textbf{Table S2.} Within-type differences in percentage points. Each count gives recordings / source types. The first row reports the primary estimates. The subsequent rows are post hoc analyses of overlapping samples.
+\textbf{Table S2.} Within-type differences in percentage points. Each count gives recordings / source types. The first row reports the primary estimates. The subsequent rows are post hoc analyses of overlapping samples. Table S14 gives between-type slopes and contrasts.
 \par\vspace{0pt}
 {\small
 \setlength{\tabcolsep}{3.2pt}
@@ -53,42 +59,42 @@ Primary & 4,352 / 102 & $-6.45$ & $[-8.54,-4.37]$ & 2,191 / 78 & $+10.35$ & $[5.
 At most half unmatched & 4,153 / 96 & $-6.29$ & $[-8.48,-4.10]$ & 2,144 / 74 & $+9.82$ & $[4.95,14.68]$ \\
 All candidates retained & 829 / 29 & $-7.62$ & $[-14.32,-0.93]$ & 594 / 24 & $+12.27$ & $[1.96,22.59]$ \\
 At least one unmatched & 3,520 / 72 & $-6.14$ & $[-8.23,-4.06]$ & 1,597 / 54 & $+9.74$ & $[4.47,15.02]$ \\
-All matched recordings & 4,354 / 102 & $-6.10$ & $[-8.19,-4.01]$ & \multicolumn{3}{c}{H1 only} \\
+All matched singletons & 4,354 / 102 & $-6.10$ & $[-8.19,-4.01]$ & \multicolumn{3}{c}{H1 only} \\
 \bottomrule
-\end{tabular*}
+\end{tabular*}\par
 }
 
 \textbf{Type subsets.} For each type, the denominator was the number of recordings with unique response sets. Row 2 excludes six types with more than half of their candidates unmatched. Rows 3 and 4 use retained recordings from types with complete retention and types with at least one unmatched candidate, respectively. One type (\texttt{c4/phone3}) falls into neither group because all four candidates had waveforms and only three entered the primary sample.
 
-\textbf{Additional matched recordings.} Row 5 includes \texttt{b1/particl1/087} and \texttt{c4/phone3/042}. We measured their active duration and terminal level from the available waveforms and recomputed H1 with all 4,354 matched recordings.
+\textbf{Additional matched recordings.} We could not assess the effect of the 974 unmatched recordings. For row 5 we computed spectra for two recordings absent from the spectral table (\texttt{b1/particl1/087} and \texttt{c4/phone3/042}). Both had multiple onsets, leaving H4 unchanged. The H1 slopes were $-6.10$ points within and $-15.87$ between types, a difference of $+9.77$ points (95\% CI $[5.86,13.69]$).
 
-\textbf{Scope.} Both associations retained their directions across the subsets examined. The 974 unmatched recordings contributed annotations but no waveform measurements. The estimates therefore describe how response rates varied with duration among recordings with available waveforms.
-
-\vfill
-\hrule\vspace{2pt}
-{\footnotesize Reproduce Tables S1 and S2 with \texttt{sensitivity.py}. See \texttt{sensitivity.json} and \texttt{sensitivity.csv}.\hfill S1\par}
+\vfill\hrule\vspace{2pt}
+{\footnotesize \texttt{sensitivity.json}, \texttt{selection.json}, \texttt{duration\_check.csv}.\hfill S1\par}
 \newpage
 {\small\bfseries SUPPLEMENTARY MATERIAL\hfill Tsuji et al.}\par
 \vspace{6pt}\hrule
 
 \blocktitle{Comparing the duration slopes}
-We fitted the within-type (W) and between-type (B) terms together. For each term, we multiplied the estimated slope by $100\ln(2)/\sigma$, where $\sigma$ is the corresponding SD of log duration. The resulting slopes $b_\mathrm{W}$ and $b_\mathrm{B}$ give percentage points per doubling of duration and of type geometric mean duration, respectively. H1 holds terminal level constant. H4 uses single-onset recordings.
+We standardized the within-type deviation (W) and type mean (B) of natural log active duration and fitted both in one model. We multiplied each slope by $100\ln(2)/\sigma$, where $\sigma$ is the corresponding SD of log duration. The resulting slopes $b_\mathrm{W}$ and $b_\mathrm{B}$ give percentage points per doubling of duration and of type geometric mean duration, respectively. H1 holds terminal level constant. H4 uses single-onset recordings.
 
-\textbf{Table S3.} Post hoc contrasts of the slopes in Table~4. The two-sided $p$ values test $b_\mathrm{W}-b_\mathrm{B}=0$. The magnitude ratios are descriptive. The contrasts are separate from the five Holm-adjusted tests.
-\par\vspace{0pt}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrccr@{}}
+\textbf{Table S3.} Two-sided tests of $b_\mathrm{W}-b_\mathrm{B}=0$. We selected these two contrasts after exploring the corpus and applied Holm's method separately from the five within-type tests (H1--H5). Table~S10 gives CIs for the ratios.
+\par\vspace{1pt}
+{\small\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrccc@{}}
 \toprule
-Outcome & W & B & W $-$ B & 95\% CI for W $-$ B & $p$ & $|\mathrm{W}/\mathrm{B}|$ \\
+Outcome & W & B & W $-$ B & 95\% CI for W $-$ B & $p$ & Holm $p$ \\
 \midrule
-H1\quad Word-final sokuon & $-6.45$ & $-16.02$ & $+9.57$ & $[5.62,13.51]$ & $<0.0001$ & 40\% \\
-H4\quad Lengthening expression & $+10.35$ & $+18.07$ & $-7.72$ & $[-13.08,-2.36]$ & $0.0053$ & 57\% \\
+H1\quad Word-final sokuon & $-6.45$ & $-16.02$ & $+9.57$ & $[5.62,13.51]$ & 0.00000521 & 0.00001042 \\
+H4\quad Lengthening expression & $+10.35$ & $+18.07$ & $-7.72$ & $[-13.08,-2.36]$ & 0.005319 & 0.005319 \\
 \bottomrule
-\end{tabular*}
+\end{tabular*}\par}
 
-We calculated the variance of each difference as $\mathrm{Var}(b_\mathrm{W})+\mathrm{Var}(b_\mathrm{B})-2\,\mathrm{Cov}(b_\mathrm{W},b_\mathrm{B})$ using the source-type-clustered covariance matrix. In Tables S3--S5 each type has the same total weight. All intervals are pointwise 95\% CIs based on $t$ with the number of types minus one degrees of freedom.
+We calculated the variance of each difference as $\mathrm{Var}(b_\mathrm{W})+\mathrm{Var}(b_\mathrm{B})-2\,\mathrm{Cov}(b_\mathrm{W},b_\mathrm{B})$ using the covariance matrix clustered by source type. In Tables S3--S5 each type has the same total weight. Pointwise 95\% CIs use the $t$ distribution with $G-1$ degrees of freedom.
 
 \blocktitle{Terminal level and decay}
-We refitted H1 without either terminal-level term. For H2 we fitted two separate models on the same subset, one with terminal level and one with decay rate. Both H2 models adjust for within- and between-type log duration.
+The active interval began at the center of the first frame whose root-mean-square (RMS) level exceeded the threshold of 30~dB below the maximum. It ended one hop after the center of the last such frame or at the end of the recording, whichever came first. Terminal level was the ratio in dB of RMS amplitude over the last 20\% to that over the full interval.
+
+We refitted H1 without terminal level. H2 adjusts for both components of log duration. In the primary sample, W minus B for terminal level was $-0.873$ points per dB (95\% CI $[-1.381,-0.364]$). We compared both predictors on the same subset with measurable decay (Table~S4).
 
 \textbf{Table S4.} Sensitivity of the word-final sokuon rate in percentage points per stated increment. Counts give recordings / types. A positive decay rate denotes a decline in level.
 \par\vspace{0pt}
@@ -97,30 +103,399 @@ We refitted H1 without either terminal-level term. For H2 we fitted two separate
 Predictor & Increment & Count & W [95\% CI] & B [95\% CI] \\
 \midrule
 H1\quad Duration alone & Doubling & 4,352 / 102 & $-7.06~[-9.07,-5.06]$ & $-12.52~[-13.88,-11.16]$ \\
+H2\quad Terminal level & 1 dB & 4,352 / 102 & $-0.279~[-0.460,-0.098]$ & $+0.594~[0.139,1.048]$ \\
 H2\quad Terminal level & 1 dB & 3,431 / 81 & $-0.49~[-0.80,-0.18]$ & $+0.70~[0.19,1.21]$ \\
 H2\quad Decay rate & 100 dB/s & 3,431 / 81 & $+0.59~[-0.33,1.50]$ & $+0.75~[-3.91,5.41]$ \\
 \bottomrule
 \end{tabular*}
 
-We used the negative least-squares slope of frame RMS level in dB against time in seconds for frame centers in the last fifth of the 30-dB active interval. Rising tails retained negative rates. The 2,048-sample windows at 48~kHz, spaced 512 samples apart and zero-padded at file boundaries, smooth rapid changes near the cutoff. We excluded 919 recordings with fewer than three frame centers in this interval and two more from types with only one eligible recording. The resulting sample underrepresents short sounds.
+We regressed frame RMS level (dB) on time (s) for frames centered in the final fifth of the active interval. Decay rate was the negative of the least-squares slope. We used 2,048-sample frames at 48~kHz with a 512-sample hop and zero padding at both ends. We excluded 919 recordings with fewer than three frame centers in this interval and two more from types with only one eligible recording.
 
 \blocktitle{Counting each shared response set once}
-Of the 692 shared sets, 640 had waveforms for every member, five for some members, and 47 for none. Each set belonged to one source type. We used 4,188 waveforms from 645 sets, averaging duration in seconds before taking its logarithm and averaging terminal level in dB. We counted each set of responses once. These means approximate the acoustic properties of the unidentified recording heard by the listeners.
+Of the 692 shared sets, 640 had waveforms for every member, five for some members, and 47 for none. Each set belonged to one source type. Because we could not identify which recording the listeners heard, we used 4,188 waveforms from 645 sets, averaging duration in seconds before taking its logarithm and averaging terminal level in dB. We counted each set of responses once.
 
 \textbf{Table S5.} Within-type differences per doubling in percentage points after adding shared sets. H4 requires one detected onset in every available waveform of a set. Each row includes only types with at least two eligible observations.
 \par\vspace{0pt}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrc@{}}
 \toprule
-Outcome & Singletons & Shared sets & Total & Types & W [95\% CI] \\
+Outcome & Unique sets & Shared sets & Total & Types & W [95\% CI] \\
 \midrule
 H1\quad Word-final sokuon & 4,352 & 643 & 4,995 & 103 & $-6.58~[-8.71,-4.44]$ \\
 H4\quad Lengthening expression & 2,191 & 403 & 2,594 & 78 & $+11.60~[7.20,16.00]$ \\
 \bottomrule
 \end{tabular*}
 
-H1 began with 4,997 observations across 105 types and H4 with 2,599 across 83 types. The type restriction removed two shared sets for H1 and five singletons for H4. We recomputed type means and weights after these exclusions.
+H1 began with 4,997 observations across 105 types and H4 with 2,599 across 83 types. The type restriction removed two shared sets for H1 and five unique sets for H4. We recomputed type means and weights after these exclusions. Table S14 gives between-type slopes and contrasts.
 
 \vfill
 \hrule\vspace{2pt}
-{\footnotesize Reproduce Tables S3--S5 with \texttt{duration\_contrasts.py}, \texttt{terminal\_decay.py} and \texttt{shared\_sets.py}.\hfill S2\par}
+{\footnotesize Tables S3--S5. \texttt{duration\_contrasts.py}, \texttt{selection\_contrasts.py}, \texttt{terminal\_decay.py}, \texttt{shared\_sets.py}.\hfill S2\par}
+\newpage
+{\small\bfseries SUPPLEMENTARY MATERIAL\hfill Tsuji et al.}\par
+\vspace{6pt}\hrule
+\begingroup\setlength{\parskip}{2pt}\renewcommand{\arraystretch}{1.09}\linespread{1.005}\selectfont
+\blocktitle{Frequency measures and first-vowel proportions}
+
+We averaged listener-specific first-vowel proportions within recordings, using responses with an identifiable vowel. For each measure we retained types with at least two recordings and split log$_2$ frequency into W and B. The five proportions sum to one, so we jointly tested four slopes.
+
+\textbf{Table S6.} Joint tests of first-vowel proportions (top, $4$ and $G-1$ degrees of freedom). Parentheses give Holm-adjusted $p$ values for six tests. The middle panel gives differences in percentage points per doubling of peak frequency. The bottom panel compares within-type slopes across samples. The last two panels give Holm-adjusted $p$ values for five vowels, separately for W, B and their difference (D) in each sample.
+\par\vspace{1pt}
+{\small\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Measure & Recordings / types & $F_\mathrm{W}$ & $p_\mathrm{W}$ (adj.) & $F_\mathrm{B}$ & $p_\mathrm{B}$ (adj.)\\
+\midrule
+Spectral centroid & 4,352 / 102 & 1.41 & 0.236 (0.471)& 21.41 & $<0.001$ ($<0.001$)\\
+Peak frequency & 3,036 / 92 & 4.56 & 0.0021 (0.0063)& 29.19 & $<0.001$ ($<0.001$)\\
+Candidate fundamental frequency & 569 / 32 & 0.55 & 0.700 (0.700)& 13.69 & $<0.001$ ($<0.001$)\\
+\bottomrule
+\end{tabular*}\par\vspace{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccrrr@{}}
+\toprule
+Vowel & W [95\% CI] & B [95\% CI] & W $-$ B [95\% CI] & $p_\mathrm{W}$ & $p_\mathrm{B}$ & $p_{D}$ \\
+\midrule
+/a/ & $+0.95~[-0.43,2.32]$ & $-1.68~[-5.11,1.75]$ & $+2.62~[-1.13,6.37]$ & 0.523 & 0.334 & 0.274 \\
+/i/ & $+1.80~[0.02,3.59]$ & $+13.93~[9.76,18.09]$ & $-12.12~[-16.53,-7.72]$ & 0.192 & $<0.001$ & $<0.001$ \\
+/u/ & $+0.13~[-0.67,0.94]$ & $-2.17~[-4.48,0.14]$ & $+2.30~[-0.09,4.70]$ & 1.000 & 0.195 & 0.178 \\
+/e/ & $+0.05~[-0.38,0.47]$ & $-0.38~[-0.78,0.03]$ & $+0.42~[-0.14,0.99]$ & 1.000 & 0.195 & 0.274 \\
+/o/ & $-2.93~[-4.46,-1.39]$ & $-9.70~[-12.53,-6.88]$ & $+6.78~[3.90,9.65]$ & 0.0014 & $<0.001$ & $<0.001$ \\
+\bottomrule
+\end{tabular*}\par}
+\par\vspace{1pt}
+{\small\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrcrcr@{}}
+\toprule
+Sample & Recordings / types & /i/ W [95\% CI] & $p_{\mathrm{Holm}}$ & /o/ W [95\% CI] & $p_{\mathrm{Holm}}$ \\
+\midrule
+Full sample & 3,036 / 92 & $+1.80~[0.02,3.59]$ & 0.192 & $-2.93~[-4.46,-1.39]$ & 0.0014 \\
+Exclude padlock & 3,033 / 91 & $+2.59~[1.15,4.02]$ & 0.0023 & $-3.54~[-4.94,-2.15]$ & $<0.001$ \\
+$\geq$10 per type & 2,983 / 80 & $+2.71~[1.24,4.18]$ & 0.0018 & $-3.67~[-5.09,-2.24]$ & $<0.001$ \\
+\bottomrule
+\end{tabular*}\par
+}
+
+Intervals are pointwise. For /i/ within types, the lower bound was $+0.02$ points and the Holm-adjusted $p$ value was 0.192 across five vowels. We used unrounded coefficients and their covariance for the contrasts. The joint test of W minus B for peak frequency gave $F(4,91)=13.32$ (unadjusted $p<0.001$).
+
+\blocktitle{Sensitivity of the peak frequency analysis}
+In the same 3,036 recordings, the joint within-type test for centroid gave $F(4,91)=1.38$, $p=0.247$. For peak frequency the joint test gave $p=0.0021$ after adjusting for both components of log centroid, log duration and $\ln(1+\text{onset count})$, and $p=0.0055$ without covariates and with clustering by type and listener. These $p$ values precede multiplicity adjustment. Table S15 gives within-family estimates.
+
+Three padlock recordings (\texttt{c5/padlock}) accounted for 15.5\% of the weighted sum of squared within-type deviations in log peak frequency. Omitting each of the 92 types in turn gave slopes of $+1.49$ to $+2.59$ points for /i/ and $-3.54$ to $-2.71$ points for /o/. After adjustment for five vowels, $p<0.05$ for /i/ only when we omitted padlock, and for /o/ in all 92 analyses. We made no adjustment across omissions. The main analysis retained all 92 types.
+
+\blocktitle{Selecting a candidate fundamental frequency}
+We analyzed 64-ms windows at 16-ms intervals in the active interval, retaining windows within 20~dB of the maximum RMS level. We interpolated positive peaks of the normalized square difference function parabolically and chose the shortest lag reaching 92\% of the maximum. We required 80--4,000~Hz, a peak of at least 0.65 and a margin of at least 0.05 over rival peaks more than 0.08 periods from any positive integer multiple of the selected lag. We took the median if at least three windows and at least 50\% of eligible windows passed, with 75\% or more of these within one semitone of it.
+
+Of 574 qualifying recordings, 569 entered the analysis. Only 15 of 32 types spanned at least one semitone. One type (\texttt{a2/bowl}) accounted for 43.2\% of the within-type sum of squares. Raising the five cutoffs to 0.80, 0.10, 4, 70\% and 90\% and requiring both medians to agree within one semitone left 372 recordings in 15 types. With at least two recordings per type, 365 remained in eight types. Using the original frequency estimates gave $F(4,7)=9.99$, unadjusted $p=0.0051$. Three whistle types accounted for 96.4\% of the within-type sum of squares.
+
+At the original cutoffs, restricting the analysis to types with at least ten recordings left 474 recordings in nine types. The within-type test gave $F(4,8)=5{,}373.59$. Two types (\texttt{a2/bank}, \texttt{c4/phone4}) accounted for 99.85\% of the weighted within-type sum of squares, so we report this unstable statistic as a diagnostic.
+
+\endgroup\vfill\hrule\vspace{2pt}
+{\footnotesize \texttt{vowel\_joint.csv}, \texttt{vowel\_slopes.csv}, \texttt{vowel\_check.csv}, \texttt{f0\_support.csv}, \texttt{vowel\_sources.csv}.\hfill S3\par}
+\newpage
+{\small\bfseries SUPPLEMENTARY MATERIAL\hfill Tsuji et al.}\par
+\vspace{6pt}\hrule
+
+\blocktitle{Acoustic intervals and vowel positions}
+
+For responses with at least two identifiable vowels, we ignored length marks and collapsed successive identical vowels. For each vowel we subtracted its proportion among the last vowels from its proportion among the first vowels. We first computed this difference for each listener and then averaged across listeners within a recording. We required at least two eligible listeners per recording.
+
+We subtracted the later acoustic measure from the earlier one and tested whether larger differences corresponded to larger first-minus-last vowel differences or higher rates of initial voiced obstruents (Table~S7). We centered each variable within source types, retained types with at least two eligible recordings for each comparison, and gave each type equal total weight.
+
+\textbf{Table S7.} Within-type tests of acoustic differences and word features. Vowel tests cover all five vowels jointly. Parentheses give numerator and denominator degrees of freedom. We applied a Bonferroni correction to these four exploratory tests. Only the last row uses a bootstrap $p$ value.
+\par\vspace{1pt}
+{\small\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Acoustic contrast & Word feature & Recordings / types & $F$ (df) & $p$ & Adj. $p$ \\
+\midrule
+Centroid, halves & Vowel differences & 3,268 / 83 & 1.18 (4, 82) & 0.324 & 1.000 \\
+Low-frequency energy ratio, halves & Vowel differences & 3,268 / 83 & 0.80 (4, 82) & 0.528 & 1.000 \\
+Low-frequency energy ratio, halves & Initial voiced obstruent & 3,670 / 85 & 0.67 (1, 84) & 0.415 & 1.000 \\
+Peak frequency, onsets & Vowel differences & 158 / 27 & 12.69 (4, 26) & 0.00514 & 0.02056 \\
+\bottomrule
+\end{tabular*}\par}
+
+\blocktitle{First and second halves of the active interval}
+
+For active durations of at least 100~ms, we split the active interval into two equal halves. We analyzed 2,048-sample frames in each half with a 256-sample hop. Frames qualified if their RMS level was less than 30~dB below the maximum across both halves. Of the 3,671 recordings with at least three qualifying frames in each half, we selected those meeting the listener and source-type criteria for each outcome. For initial voiced obstruents we included all responses regardless of vowel count.
+
+We computed spectral centroid as the amplitude-weighted mean frequency in each frame and took the base-2 logarithm of the average across frames. The low-frequency energy ratio was the fraction of energy below 500~Hz. For each acoustic measure, we adjusted for the value over the whole active interval, the mean of the two halves, log active duration and the logarithm of one plus the onset count.
+
+The first three rows of Table~S7 use standard errors clustered by source type and the $F$ distribution. The vowel analyses included 40,430 responses and the initial voiced obstruent analysis included 67,491. For all three tests the adjusted $p$ value was 1.000.
+
+\blocktitle{Windows aligned to two detected onsets}
+
+For each of the 655 recordings with two onsets, we placed windows of equal length immediately after the onsets. When the first onset preceded the active interval, we started at the beginning of that interval. We used the longest common window up to 100~ms that ended by the next onset for the first window and by the end of the active interval for the second. Of 326 recordings with at least 50~ms per window, 171 had a prominent spectral peak in both.
+
+For each window we estimated the power spectrum by Welch's method using Hann windows of up to 4,096 samples with 50\% overlap. We required a peak in the 80--8,000~Hz band at least 12~dB above the band median, mean spectral flatness no greater than 0.20 and at least four cycles at the peak frequency. Of 170 recordings meeting the listener criterion, 12 were the only eligible recordings in their types. This left 158 recordings in 27 types.
+
+We subtracted the second log peak frequency from the first and used this difference as the predictor, adjusting for the mean of the two log frequencies and log active duration. For the final row of Table~S7 we used a wild cluster bootstrap. Under the null hypothesis of zero slopes for the frequency contrast, we randomly assigned a sign to each type's residuals, using the same sign for all five vowels within a type. We recomputed the $F$ statistic 99,999 times.
+
+\vfill\hrule\vspace{2pt}
+{\footnotesize \texttt{locality.json}, \texttt{events.json}.\hfill S4\par}
+\newpage
+{\small\bfseries SUPPLEMENTARY MATERIAL\hfill Tsuji et al.}\par
+\vspace{6pt}\hrule
+
+\blocktitle{Vowel-specific estimates for recordings with two onsets}
+
+The two peak frequencies were identical in 18 of the 158 recordings from 27 types. The median window length was 98.3~ms. The first and last vowels were identical in 1,539 of 2,527 eligible responses.
+
+\textbf{Table S8.} Estimated differences in vowel proportions per doubling of the ratio of the first to the second peak frequency. A positive estimate means that the higher the first peak frequency relative to the second, the more often the vowel occurred first relative to last.
+\par\vspace{1pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccrr@{}}
+\toprule
+Vowel & Difference (points) & Pointwise 95\% CI & Raw $p$ & Adjusted $p$ (5 vowels)\\
+\midrule
+/a/ & $-0.32$ & $[-4.49,3.84]$ & 0.881 & 1.000\\
+/i/ & $+4.58$ & $[1.18,7.98]$ & 0.0173 & 0.0865\\
+/u/ & $-2.28$ & $[-4.56,-0.003]$ & 0.0676 & 0.338\\
+/e/ & $-0.45$ & $[-1.10,0.20]$ & 0.106 & 0.529\\
+/o/ & $-1.52$ & $[-3.20,0.15]$ & 0.111 & 0.554\\
+\bottomrule
+\end{tabular*}
+
+For the two onset windows, the joint test of peak frequency differences and vowel differences gave $p=0.02056$ after adjustment for four tests (Table~S7, last row). Table~S8 tests the association for each vowel separately. The analyses of the two halves in the first three rows of Table~S7 used different recordings and acoustic measures.
+
+The pointwise 95\% CIs in Table~S8 use standard errors clustered by source type and a $t$ distribution with 26 degrees of freedom. We obtained two-sided $p$ values from the same bootstrap as in the last row of Table~S7 and applied a Bonferroni correction across five vowels. The pointwise CI for /u/ excluded zero, whereas its unadjusted bootstrap $p$ value was 0.0676. The smallest adjusted $p$ value was 0.0865 for /i/.
+
+Omitting one of the 27 types at a time and refitting the model gave estimates from $+2.78$ to $+5.14$ points for /i/ and from $-2.67$ to $-1.45$ points for /u/.
+
+\blocktitle{Automatic alignment of katakana to the waveform}
+
+We matched the automatic alignments in RWCP-SSD-Onomatopoeia, obtained with hidden Markov models in HTK (\href{https://doi.org/10.1109/ICASSP49357.2023.10096517}{Ohnaka et al., 2023}), to 79,845 responses by recording and response ID. After removing silence labels, we excluded 177 mismatches between aligned strings and response spellings, leaving 79,668 responses. Every character interval fell within its waveform. The final silence label extended about 5~ms beyond the waveform and did not contribute to character intervals.
+
+\centerline{\includegraphics[width=.98\linewidth]{figures/figS1.pdf}}
+\textbf{Fig. S1.} Whistle waveform (\texttt{c3/whistle3/034}) and automatic alignment of {\kana ピッ} (\textit{piQ}). We divided amplitude by its maximum absolute value. Gray shading marks the active interval (85--277~ms). The alignment assigned 90--280~ms to {\kana ピ} and 280--550~ms to {\kana ッ}.
+
+For 6,233 recording--spelling pairs with repeated responses and at least one internal character boundary, every repetition had identical internal boundaries. The final character interval fell entirely outside the active interval for 16,099 of 25,429 responses ending in {\kana ッ} (63.3\%) and 1,600 of 10,945 ending in {\kana ー} (14.6\%). In Fig.~S1, the interval assigned to {\kana ッ} starts just after the active interval ends. The alignment fits a known spelling to the waveform and cannot establish where listeners perceived boundaries. We derived the intervals in Tables~S7 and S8 directly from the waveform, independently of the spellings.
+
+\vfill\hrule\vspace{2pt}
+{\footnotesize \texttt{events.json}, \texttt{alignment.json}.\hfill S5\par}
+\newpage
+{\small\bfseries SUPPLEMENTARY MATERIAL\hfill Tsuji et al.}\par
+\vspace{6pt}\hrule
+
+\blocktitle{Sensitivity of the within- and between-type duration contrasts}
+
+\textbf{Table S9.} Within-type (W) and between-type (B) slopes in percentage points per doubling of active duration. We recomputed type means, within-type deviations and weights for each condition. Contrasts and their pointwise 95\% CIs use unrounded estimates and covariances.
+\par\vspace{2pt}
+{\small\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrc@{}}
+\toprule
+Test & Condition & Recordings & Types & W & B & W $-$ B & 95\% CI for W $-$ B \\
+\midrule
+H1 & Main analysis & 4,352 & 102 & $-6.45$ & $-16.02$ & $+9.57$ & $[5.62,13.51]$ \\
+H1 & Two-way clustering & 4,352 & 102 & $-6.45$ & $-16.02$ & $+9.57$ & $[5.61,13.52]$ \\
+H1 & Threshold $-25$ dB & 4,352 & 102 & $-6.99$ & $-15.47$ & $+8.48$ & $[3.90,13.06]$ \\
+H1 & Threshold $-35$ dB & 4,352 & 102 & $-5.93$ & $-14.27$ & $+8.33$ & $[4.81,11.86]$ \\
+H1 & No terminal-level adjustment & 4,352 & 102 & $-7.06$ & $-12.52$ & $+5.46$ & $[2.79,8.13]$ \\
+H1 & Within-type span $\geq$2-fold & 3,430 & 71 & $-6.35$ & $-17.57$ & $+11.22$ & $[6.84,15.60]$ \\
+\midrule
+H4 & Main analysis & 2,191 & 78 & $+10.35$ & $+18.07$ & $-7.72$ & $[-13.08,-2.36]$ \\
+H4 & Two-way clustering & 2,191 & 78 & $+10.35$ & $+18.07$ & $-7.72$ & $[-13.09,-2.34]$ \\
+H4 & Threshold $-25$ dB & 2,191 & 78 & $+10.15$ & $+18.89$ & $-8.74$ & $[-14.15,-3.33]$ \\
+H4 & Threshold $-35$ dB & 2,191 & 78 & $+8.89$ & $+17.94$ & $-9.06$ & $[-13.67,-4.45]$ \\
+H4 & Onset threshold 0.15 & 1,810 & 73 & $+11.78$ & $+18.51$ & $-6.73$ & $[-12.77,-0.68]$ \\
+H4 & Onset threshold 0.25 & 2,459 & 84 & $+9.48$ & $+16.21$ & $-6.73$ & $[-11.80,-1.66]$ \\
+H4 & Within-type span $\geq$2-fold & 1,382 & 43 & $+10.55$ & $+17.10$ & $-6.55$ & $[-13.60,0.50]$ \\
+\bottomrule
+\end{tabular*}\par}
+
+For two-way clustering we split each recording's weight equally among its listeners and clustered by both source type and listener. All other rows use source-type clusters. We used $G-1$ degrees of freedom. When changing the threshold for the active interval, we also recomputed terminal level for H1. For each H4 onset threshold we reselected types with at least two eligible recordings. The final row for each outcome includes only types in which the longest active duration was at least twice the shortest.
+
+\blocktitle{Contribution of each source type to the common slope}
+
+We examined which types contributed most to the variation in log active duration used to estimate the within-type slope. For H1, we regressed type-centered log active duration on type-centered terminal level using weighted least squares and took the residual $r_i$. For H4, $r_i$ was the type-centered log active duration. Given recording weights $w_i$, the share for source type $s$ was $\sum_{s(i)=s}w_i r_i^2/\sum_i w_i r_i^2$.
+
+Padlock (\texttt{c5/padlock}) contributed the largest share in both main analyses, 4.99\% in H1 and 9.04\% in H4. The five largest contributors together accounted for 19.94\% and 32.03\%, respectively.
+
+\centerline{\includegraphics[width=.68\linewidth]{figures/figS2.pdf}}
+\textbf{Fig. S2.} Within-type slopes per doubling of active duration in percentage points with pointwise 95\% CIs. The first three rows use the indicated thresholds below the peak RMS level. The bottom row gives the average marginal effect from a fractional logit model at the 30-dB threshold, converted to a base-2 log duration scale, with CIs from the delta method.
+
+\vfill\hrule\vspace{2pt}
+{\footnotesize \texttt{contrast\_sensitivity.csv}, \texttt{submission\_results.json}.\hfill S6\par}
+\newpage
+{\small\bfseries SUPPLEMENTARY MATERIAL\hfill Tsuji et al.}\par
+\vspace{6pt}\hrule
+
+\blocktitle{Terminal level and the ratio of duration slopes}
+
+Adjusting for both components of terminal level in H1 shifted the within-type slope from $-7.06$ to $-6.45$ points and the between-type slope from $-12.52$ to $-16.02$ points (Table~S10). The adjusted slopes compare durations at a given terminal level. The unadjusted slopes also reflect differences in terminal level that accompany differences in duration.
+
+\textbf{Table S10.} Slopes and contrasts in percentage points per doubling of active duration, and ratios in percent. Both H1 models use the same 4,352 recordings in 102 types. H4 uses 2,191 recordings in 78 types. We calculated contrasts and ratios before rounding.
+\par\vspace{1pt}
+{\small\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrcc@{}}
+\toprule
+Comparison & W & B & W $-$ B [95\% CI] & W/B (\%) [95\% CI] \\
+\midrule
+H1\quad Adjusted for terminal level & $-6.45$ & $-16.02$ & $+9.57~[5.62,13.51]$ & $40.3~[26.0,58.3]$ \\
+H1\quad Unadjusted & $-7.06$ & $-12.52$ & $+5.46~[2.79,8.13]$ & $56.4~[38.9,76.0]$ \\
+H4\quad One onset & $+10.35$ & $+18.07$ & $-7.72~[-13.08,-2.36]$ & $57.3~[31.4,85.9]$ \\
+\bottomrule
+\end{tabular*}\par
+}
+
+The 95\% CI from \href{https://doi.org/10.1111/j.2517-6161.1954.tb00159.x}{Fieller's method} includes all $r$ for which a two-sided test of $b_{\mathrm W}-r b_{\mathrm B}=0$ did not reject the null. In the variance formula for Table~S3, we multiplied the between-type variance by $r^2$ and the covariance by $r$. The slopes in each row have the same sign, so their ratio equals the ratio of their magnitudes. This ratio does not quantify the variance explained by duration. We did not test the difference between the adjusted and unadjusted ratios.
+
+\blocktitle{Repetition and the influence of individual source types}
+
+Adding both components of the logarithm of one plus the onset count gave a within-type slope of $-6.26$ points in H1. For lengthening expressions across all recordings, the slope was $+7.51$ points before and $+8.03$ points after adjustment for onset count. For 40 types with at least two recordings per onset group, the joint model gave $+12.76$ points for single and $+6.36$ for multiple onsets, a difference of $+6.40$ points (95\% CI $[-0.56,13.35]$).
+
+Giving recordings equal weight yielded $-6.84$ points for H1 and $+12.41$ points for H4 (Table~S14). Restricting lengthening expressions to vowels marked with a colon gave $+10.26$ points for H4. Omitting one type at a time gave slopes from $-6.86$ to $-6.01$ points for H1 and from $+9.51$ to $+11.49$ points for H4 (Fig.~S3).
+
+Omitting one source type at a time gave W$-$B from $+8.94$ to $+10.38$ points for H1 (102 omissions) and $-8.56$ to $-6.52$ for H4 (78). The largest absolute changes from the full estimates were 0.82 and 1.20 points. Omitting one family at a time (Sect.~3.6) gave $+8.58$ to $+10.38$ for H1 (61 families) and $-9.06$ to $-6.52$ for H4 (50). The largest absolute changes were 0.98 and 1.34 points.
+
+\centerline{\includegraphics[width=.58\linewidth]{figures/figS3.pdf}}
+\textbf{Fig. S3.} Within-type slopes per doubling after omitting one type (top) and changes from the full estimate (bottom), in percentage points. Circles denote word-final sokuon and squares lengthening expressions. Orange marks the largest absolute change for each outcome.
+
+\vfill\hrule\vspace{2pt}
+{\footnotesize \texttt{duration\_check.csv}, \texttt{duration\_deletions.csv}, \texttt{reference\_results.json}.\hfill S7\par}
+\newpage
+{\small\bfseries SUPPLEMENTARY MATERIAL\hfill Tsuji et al.}\par
+\vspace{6pt}\hrule
+\begingroup\setlength{\parskip}{3pt}\renewcommand{\arraystretch}{1.10}
+\blocktitle{Duration ranges and the shape of the regression curves}
+
+\textbf{Table S11.} Estimates in percentage points. W and B give predicted differences from 0.25 to 0.50~s for models with common curvature, average derivatives with respect to log$_2$ duration for separate quadratics, and linear slopes per doubling of active duration otherwise. A dash indicates no range restriction.
+\par\vspace{1pt}
+{\small\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcrrrc@{}}
+\toprule
+Test & Model or sample & Range (s) & Recordings / types & W & B & W $-$ B [95\% CI] \\
+\midrule
+H1 & Main model & --- & 4,352 / 102 & $-6.45$ & $-16.02$ & $+9.57~[5.62,13.51]$ \\
+H1 & Overlap & 0.044--1.768 & 4,173 / 101 & $-6.93$ & $-16.94$ & $+10.01~[5.78,14.24]$ \\
+H1 & Central 90\% & 0.062--1.313 & 3,749 / 91 & $-6.83$ & $-17.91$ & $+11.08~[6.09,16.07]$ \\
+H1 & Central 80\% & 0.067--1.045 & 3,397 / 81 & $-6.46$ & $-20.27$ & $+13.82~[8.00,19.63]$ \\
+H1 & Common quadratic & --- & 4,352 / 102 & $-6.61$ & $-15.75$ & $+9.14~[4.99,13.29]$ \\
+H1 & Common spline & --- & 4,352 / 102 & $-8.64$ & $-17.85$ & $+9.21~[5.12,13.29]$ \\
+H1 & Separate quadratics & --- & 4,352 / 102 & $-6.95$ & $-16.41$ & $+9.46~[5.51,13.41]$ \\
+H1 & Same, central 90\% & 0.062--1.313 & 3,749 / 91 & $-7.12$ & $-17.71$ & $+10.59~[5.65,15.54]$ \\
+H1 & Same, central 80\% & 0.067--1.045 & 3,397 / 81 & $-6.54$ & $-20.23$ & $+13.68~[8.03,19.34]$ \\
+\midrule
+H4 & Main model & --- & 2,191 / 78 & $+10.35$ & $+18.07$ & $-7.72~[-13.08,-2.36]$ \\
+H4 & Overlap & 0.044--1.808 & 2,162 / 77 & $+10.73$ & $+18.58$ & $-7.85~[-13.28,-2.42]$ \\
+H4 & Central 90\% & 0.060--1.152 & 1,975 / 70 & $+12.85$ & $+19.02$ & $-6.17~[-12.56,0.22]$ \\
+H4 & Central 80\% & 0.064--0.981 & 1,706 / 61 & $+13.17$ & $+16.83$ & $-3.66~[-10.92,3.61]$ \\
+H4 & Common quadratic & --- & 2,191 / 78 & $+13.13$ & $+20.94$ & $-7.81~[-12.50,-3.11]$ \\
+H4 & Common spline & --- & 2,191 / 78 & $+17.60$ & $+26.07$ & $-8.46~[-13.09,-3.83]$ \\
+H4 & Separate quadratics & --- & 2,191 / 78 & $+9.10$ & $+17.27$ & $-8.17~[-12.47,-3.87]$ \\
+H4 & Same, central 90\% & 0.060--1.152 & 1,975 / 70 & $+10.78$ & $+18.95$ & $-8.17~[-13.33,-3.01]$ \\
+H4 & Same, central 80\% & 0.064--0.981 & 1,706 / 61 & $+11.13$ & $+17.72$ & $-6.59~[-13.75,0.58]$ \\
+\bottomrule
+\end{tabular*}\par
+}
+
+\textbf{Range restrictions.} We found the overlap of individual durations and type geometric means for the full ranges, the central 90\% (5th to 95th percentiles) and the central 80\% (10th to 90th percentiles). Each type had total weight one. We kept recordings whose duration and original type geometric mean both fell in the overlap. We retained types with at least two recordings and recomputed means and weights. In the central 90\% overlap, the linear estimate of W for H4 was $+12.85$ points (95\% CI $[7.72,17.99]$) and the CI for W minus B included zero. For H4 with separate quadratics in the central 80\%, W was $+11.13$ $[6.78,15.48]$ and the CI for W minus B included zero. Restriction also changes type composition and precision.
+
+\textbf{Curvature.} Let $x$ be log$_2$ active duration in seconds, $m$ its type mean, $\bar m$ the mean of type means, $u=x-m$ and $v=m-\bar m$. We added either a common $x^2$ term or two nonlinear terms of a restricted cubic spline to $b_{\mathrm W}u+b_{\mathrm B}v$. These terms cancel over the same interval, imposing a constant W minus B. For separate quadratics we added $u^2-\overline{u^2}_{\mathrm{type}}$, $v^2$ and $uv$, then averaged partial derivatives with equal total weight per type.
+
+\textbf{Table S12.} Separate spline predictions in percentage points for all 102 types in H1 and 78 in H4. The last column counts types whose observed ranges span both endpoints.
+\par\vspace{1pt}
+{\small\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcccr@{}}
+\toprule
+Test & Interval (s) & W [95\% CI] & B [95\% CI] & W $-$ B [95\% CI] & Span \\
+\midrule
+H1 & 0.125--0.25 & $-6.78~[-9.81,-3.74]$ & $-21.57~[-26.82,-16.32]$ & $+14.79~[8.75,20.83]$ & 14 \\
+H1 & 0.25--0.5 & $-8.88~[-12.59,-5.17]$ & $-18.74~[-27.65,-9.83]$ & $+9.86~[0.37,19.35]$ & 24 \\
+H1 & 0.5--1 & $-5.94~[-8.47,-3.41]$ & $-9.38~[-13.77,-4.98]$ & $+3.44~[-1.85,8.73]$ & 20 \\
+\midrule
+H4 & 0.125--0.25 & $+12.09~[6.23,17.96]$ & $+19.18~[9.34,29.02]$ & $-7.08~[-17.91,3.74]$ & 12 \\
+H4 & 0.25--0.5 & $+16.37~[10.82,21.92]$ & $+26.53~[19.41,33.65]$ & $-10.16~[-19.33,-0.99]$ & 17 \\
+H4 & 0.5--1 & $+12.66~[7.84,17.49]$ & $+25.08~[15.12,35.05]$ & $-12.42~[-23.24,-1.61]$ & 5 \\
+\bottomrule
+\end{tabular*}\par
+}
+
+Spline knots were the weighted 5th, 35th, 65th and 95th percentiles in each sample. For Table~S12 we evaluated each basis function per recording and fitted separate coefficients to its within-type deviations and type means. We summed the differences in basis values between endpoints weighted by the corresponding coefficients. B compares two hypothetical types whose durations are concentrated at the respective endpoints. Only five types span 0.5--1~s for H4, making the estimate sensitive to curve shape.
+
+Except in the unadjusted row of Table~S10, H1 includes both terminal-level terms. Tables~S10--S12 use CR1 covariance clustered by type and a $t$ distribution with $G-1$ degrees of freedom. These post hoc analyses have no multiplicity adjustment across conditions. Whether individual CIs include zero cannot establish a difference between conditions.
+
+\endgroup\vfill\hrule\vspace{2pt}
+{\footnotesize \texttt{duration\_check.csv}, \texttt{alt\_curve.csv}.\hfill S8\par}
+\newpage
+{\small\bfseries SUPPLEMENTARY MATERIAL\hfill Tsuji et al.}\par
+\vspace{6pt}\hrule
+\begingroup\setlength{\parskip}{3pt}\renewcommand{\arraystretch}{1.12}
+\blocktitle{Onset count and word length (H5)}
+
+Corpus exploration suggested that more onsets might correspond to more morae, rhythmic units in Japanese. Each vowel, moraic nasal or sokuon counted as one mora, or two if marked with a colon. A standalone length mark counted as one. Lowercase \texttt{h} and \texttt{n} were consonants. For each recording, we averaged counts within and then across listeners (79,845 responses, 623 listeners, 4,352 recordings, 102 types).
+
+\textbf{Table S13.} Differences in mean mora count per SD of each component of $\ln(1+\text{onset count})$. Pointwise CIs use type clusters. Two-sided $p$ values for W use Holm adjustment over H1--H5 separately for clustering by type and by both type and listener.
+\par\vspace{1pt}
+{\small\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccrr@{}}
+\toprule
+Test & W [95\% CI] & B [95\% CI] & Type $p$ & Two-way $p$ \\
+\midrule
+H5\quad Mora count & $+0.120~[-0.004,0.244]$ & $+1.208~[1.032,1.384]$ & 0.0570 & 0.0568 \\
+\bottomrule
+\end{tabular*}\par
+}
+
+W was positive and its CI included zero. We selected test families after exploration. For two-way clustering we divided recording weights equally among listeners and subtracted the covariance matrix for type--listener pairs from the sum of those for types and listeners.
+
+\centerline{\includegraphics[width=.53\linewidth]{figures/figS4.pdf}}
+\textbf{Fig. S4.} Standardized within-type slopes (outcome SDs per predictor SD). H1 and H4 were $-0.21$ and $+0.35$. Black lines show pointwise and gray bars simultaneous 95\% CIs across five tests. The Bonferroni CI for H3 includes zero. Its fixed threshold is more conservative than Holm’s stepwise criterion (adjusted $p=0.0344$).
+\par\vspace{6pt}
+
+\centerline{\includegraphics[width=.66\linewidth]{figures/figS5.pdf}}
+\textbf{Fig. S5.} W minus B in points per doubling of active duration with pointwise 95\% CIs. The quadratic row compares average derivatives in the full sample (Table~S11). Both added recordings had multiple onsets, leaving H4 unchanged among the 4,354 matched singletons (Table~S2).
+
+\endgroup\vfill\hrule\vspace{2pt}
+{\footnotesize \texttt{submission\_results.json}, \texttt{duration\_check.csv}.\hfill S9\par}
+\newpage
+{\small\bfseries SUPPLEMENTARY MATERIAL\hfill Tsuji et al.}\par
+\vspace{6pt}\hrule
+\blocktitle{Duration contrasts across samples and source groupings}
+We estimated the within-group (W) and between-group (B) slopes for the samples in Tables S2 and S5. To examine the choice of grouping, we also regrouped the original recordings by source family. Within each category we dropped trailing digits from the type names and treated \texttt{c1/bell} and \texttt{c1/bells} as one family. For example, the three types \texttt{c3/whistle1} through \texttt{c3/whistle3} formed one family.
+\par
+\textbf{Table S14.} Rate differences in percentage points per doubling of active duration. H1 holds terminal level constant. H4 uses single onsets. Counts give observations ($n$) and groups ($G$). Each shared set counts once. Groups are source types except in the last row for each outcome, where they are families.
+\par\vspace{1pt}
+{\small\setlength{\tabcolsep}{1.2pt}\renewcommand{\arraystretch}{1.19}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrccc@{}}
+\toprule
+Sample or model & $n$ / $G$ & W [95\% CI] & B [95\% CI] & W $-$ B [95\% CI] \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{H1\quad Word-final sokuon}} \\
+Primary sample & 4,352 / 102 & $-6.45~[-8.54,-4.37]$ & $-16.02~[-19.25,-12.79]$ & $+9.57~[5.62,13.51]$ \\
+At most half unmatched & 4,153 / 96 & $-6.29~[-8.48,-4.10]$ & $-16.19~[-19.52,-12.87]$ & $+9.90~[5.89,13.91]$ \\
+All candidates retained & 829 / 29 & $-7.62~[-14.32,-0.93]$ & $-16.27~[-23.10,-9.44]$ & $+8.65~[-0.30,17.59]$ \\
+At least one unmatched & 3,520 / 72 & $-6.14~[-8.23,-4.06]$ & $-15.70~[-19.59,-11.80]$ & $+9.55~[4.87,14.24]$ \\
+All matched singletons & 4,354 / 102 & $-6.10~[-8.19,-4.01]$ & $-15.87~[-19.09,-12.65]$ & $+9.77~[5.86,13.69]$ \\
+Shared sets added & 4,995 / 103 & $-6.58~[-8.71,-4.44]$ & $-16.05~[-19.32,-12.79]$ & $+9.48~[5.45,13.50]$ \\
+Equal recording weights & 4,352 / 102 & $-6.84~[-9.46,-4.23]$ & $-17.02~[-20.68,-13.36]$ & $+10.18~[5.63,14.73]$ \\
+Grouped by family & 4,352 / 61 & $-6.86~[-9.26,-4.46]$ & $-14.08~[-18.46,-9.69]$ & $+7.21~[1.83,12.60]$ \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{H4\quad Lengthening expression}} \\
+Primary sample & 2,191 / 78 & $+10.35~[5.74,14.96]$ & $+18.07~[15.27,20.87]$ & $-7.72~[-13.08,-2.36]$ \\
+At most half unmatched & 2,144 / 74 & $+9.82~[4.95,14.68]$ & $+18.12~[15.10,21.13]$ & $-8.30~[-13.96,-2.65]$ \\
+All candidates retained & 594 / 24 & $+12.27~[1.96,22.59]$ & $+22.71~[19.31,26.10]$ & $-10.43~[-21.32,0.45]$ \\
+At least one unmatched & 1,597 / 54 & $+9.74~[4.47,15.02]$ & $+15.84~[12.26,19.43]$ & $-6.10~[-12.52,0.32]$ \\
+Shared sets added & 2,594 / 78 & $+11.60~[7.20,16.00]$ & $+17.94~[15.16,20.72]$ & $-6.34~[-11.49,-1.20]$ \\
+Equal recording weights & 2,191 / 78 & $+12.41~[6.33,18.50]$ & $+22.44~[18.78,26.11]$ & $-10.03~[-17.00,-3.06]$ \\
+Grouped by family & 2,191 / 50 & $+8.88~[4.43,13.32]$ & $+19.47~[16.12,22.82]$ & $-10.59~[-16.12,-5.06]$ \\
+\bottomrule
+\end{tabular*}\par}
+We recomputed means and deviations for each sample and grouping. Groups received equal total weight except in the rows with equal recording weights. Tables S14 and S15 use pointwise 95\% CIs based on CR1 covariance clustered by group and a $t$ distribution with $G-1$ degrees of freedom. We did not adjust across the conditions in Table S14. \par In types with all candidates retained, the CI for W minus B included zero for both outcomes. In types with at least one unmatched recording, it included zero for H4. Regrouping the same recordings by family yielded contrasts of $+7.21$ points for H1 and $-10.59$ points for H4.
+\blocktitle{Peak frequency and first vowels within source families}
+\textbf{Table S15.} Differences in first-vowel proportions in percentage points per doubling of peak frequency. The same 3,036 recordings form 92 types (Table S6) or 52 families. We applied Holm adjustment across five vowels separately for each grouping. The column headed $p$ gives unadjusted values for families.
+\par\vspace{1pt}
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.19}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+First vowel & Within types [95\% CI] & $p_{\mathrm{Holm}}$ & Within families [95\% CI] & $p$ & $p_{\mathrm{Holm}}$ \\
+\midrule
+/a/ & $+0.95~[-0.43,2.32]$ & 0.523 & $+0.72~[-0.51,1.94]$ & 0.247 & 0.494 \\
+/i/ & $+1.80~[0.02,3.59]$ & 0.192 & $+2.46~[-0.02,4.94]$ & 0.052 & 0.156 \\
+/u/ & $+0.13~[-0.67,0.94]$ & 1.000 & $+0.14~[-0.59,0.86]$ & 0.708 & 0.708 \\
+/e/ & $+0.05~[-0.38,0.47]$ & 1.000 & $+0.38~[0.04,0.73]$ & 0.032 & 0.126 \\
+/o/ & $-2.93~[-4.46,-1.39]$ & 0.0014 & $-3.69~[-5.96,-1.42]$ & 0.0019 & 0.0097 \\
+\bottomrule
+\end{tabular*}\par}
+We centered log peak frequency within each family and assigned equal total weight to each family. For /e/ the pointwise family CI excluded zero and the adjusted $p$ value was 0.126. Under both groupings, the proportion of responses with /o/ as the first vowel decreased as peak frequency increased.
+\vfill\hrule\vspace{2pt}
+{\footnotesize \texttt{selection\_contrasts.csv}, \texttt{duration\_check.csv}, \texttt{vowel\_regrouped.csv}.\hfill S10\par}
 \end{document}

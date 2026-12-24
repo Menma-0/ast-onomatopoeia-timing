@@ -12,3 +12,16 @@ figures/
 *.raw
 *.lab
 timing_sound_features.csv
+
+.DS_Store
+*.zip
+*.aux
+*.log
+*.out
+!analysis/results/
+analysis/results/*
+!analysis/results/*.csv
+!analysis/results/*.json
+!/figures/
+figures/*
+!/figures/figS[1-5].pdf

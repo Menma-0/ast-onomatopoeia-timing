@@ -1,7 +1,7 @@
 """Add one observation per shared response set to the primary timing sample.
 
 Run alongside reanalyze_timing.py and sensitivity.py with the study inventories.
-Only aggregate counts and source-type clustered estimates are written.
+The optional cache contains one aggregate per response set for local reuse.
 """
 import argparse
 import json
@@ -115,6 +115,7 @@ def main():
     for option in ("jp-root", "en-root", "wav-root", "features", "out"):
         parser.add_argument("--" + option, type=Path, required=True)
     parser.add_argument("--processes", type=int, default=4)
+    parser.add_argument("--cache", type=Path, help="Temporary directory for pooled sets")
     args = parser.parse_args()
     primary = json.loads((HERE / "primary_sound_ids.json").read_text(encoding="utf-8"))
     ids = primary["reconstructed_primary_ids"]
@@ -137,6 +138,11 @@ def main():
             or not (combined.n_workers > 0).all()
             or not all(combined[c].between(0, 1).all() for c in ("sokuon", "long"))):
         raise ValueError("Invalid observations, rates or acoustic predictors")
+    if args.cache is not None:
+        # Only one row per matched set is needed for the further slope contrasts.
+        cols = ["source_type", "sound_id", "sokuon", "long", "terminal_30",
+                "single_onset", "log_duration_30"]
+        combined.loc[combined.shared, cols].to_csv(args.cache / "pooled.csv", index=False)
     output = dict(
         units="Within-type percentage points per doubling of active duration",
         interval="95% CI with CR1 standard errors clustered by source type and t(G-1)",

@@ -1,4 +1,4 @@
-"""Reproduce Table 4 duration columns, Table S3 and the unadjusted H1 fit.
+"""Reproduce duration slopes, Table S3 and the unadjusted H1 fit.
 
 Contrasts use the within and between coefficients from a single joint model.
 No observations or sound identifiers are written to the output file.
@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.stats import t
+from statsmodels.stats.multitest import multipletests
 
 from extend_analysis import design, fit
 
@@ -65,6 +66,10 @@ def main():
         contrast = result["within_minus_between"]
         contrast["two_sided_p_unadjusted"] = 2*t.sf(
             abs(contrast["estimate"]/contrast["se"]), result["n_source_types"] - 1)
+    contrasts = [model["within_minus_between"] for model in (h1, h4)]
+    adjusted = multipletests([c["two_sided_p_unadjusted"] for c in contrasts], method="holm")[1]
+    for contrast, p_value in zip(contrasts, adjusted):
+        contrast["two_sided_p_holm2"] = float(p_value)
     summary = dict(units="Percentage points per doubling of active duration",
                    interval="Pointwise 95% CI with type-clustered CR1 covariance and t(G-1)",
                    H1=h1, H4=h4,

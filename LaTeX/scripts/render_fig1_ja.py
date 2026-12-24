@@ -19,6 +19,8 @@ import numpy as np
 import pandas as pd
 from scipy.io import wavfile
 
+from figure_style import setup_japanese
+
 BLACK = "#1c1d1f"
 ORANGE = "#d56416"
 BLUE = "#0082b7"
@@ -111,7 +113,7 @@ def draw_word(fig, x, baseline, jpfont, answer):
     label(fig, x, baseline, f"{roman} ({count})", fontsize=7.2)
 
 
-def plot_examples(fig, args, data):
+def plot_examples(fig, args, data, en):
     jpfont = japanese_font(args.jp_font)
     for idx, (sid, marker, color) in enumerate(EXAMPLES):
         bottom = 91 if idx == 0 else 27
@@ -127,16 +129,16 @@ def plot_examples(fig, args, data):
         if idx == 0:
             ax.tick_params(axis="x", labelbottom=False, length=0)
         else:
-            ax.set_xlabel("Time (s)", labelpad=2.7)
+            ax.set_xlabel("Time (s)" if en else "時間 (s)", labelpad=2.7)
         ax.plot(.024, 1.173, marker, color=color, markersize=5.8, transform=ax.transAxes, clip_on=False)
         baseline = bottom + 48
         label(fig, 37, baseline, f"{row.duration_30*1000:.0f} ms", fontsize=7.3, weight="bold")
         for x, word in zip((74, 119), top_words(args, sid)):
             draw_word(fig, x, baseline, jpfont, word)
-    label(fig, 5.8, 80, "Relative RMS level (dB)", rotation=90, ha="center", va="center", fontsize=8)
+    label(fig, 5.8, 80, "Relative RMS level (dB)" if en else "相対RMSレベル (dB)", rotation=90, ha="center", va="center", fontsize=8)
 
 
-def plot_scatter(fig, data, column, left):
+def plot_scatter(fig, data, column, left, en):
     subset = data if column == "sokuon" else data[data["onsets_0.20"] == 1]
     sizes = subset.groupby("source_type")["source_type"].transform("size")
     subset = subset[sizes >= 2].copy()
@@ -164,8 +166,13 @@ def plot_scatter(fig, data, column, left):
             path_effects=[patheffects.withStroke(linewidth=2.35, foreground="white")])
     for sid, mark, color in EXAMPLES:
         ax.plot(x[sid], y[sid], marker=mark, color=color, mec="white", mew=.78, ms=6.8, zorder=4)
-    sub = "All onset counts" if column == "sokuon" else "One onset"
-    label(fig, left + 61, 140, f"{sub} ({len(subset):,} sounds)", ha="center", fontsize=7.3)
+    if en:
+        sub = "All onset counts" if column == "sokuon" else "One onset"
+        text = f"{sub} ({len(subset):,} sounds)"
+    else:
+        sub = "オンセット数を問わず" if column == "sokuon" else "オンセット1個"
+        text = f"{sub}（{len(subset):,}音）"
+    label(fig, left + 61, 140, text, ha="center", fontsize=7.3)
     if column != "sokuon":
         ax.tick_params(axis="y", labelleft=False)
 
@@ -175,26 +182,36 @@ def main():
     for name in ("features", "wav-root", "jp-root", "en-root"):
         parser.add_argument("--" + name, required=True, type=Path)
     parser.add_argument("--jp-font", type=Path, help="Optional path to a Japanese font")
-    parser.add_argument("--out", type=Path, default=Path("fig1.pdf"))
+    parser.add_argument("--out", type=Path, required=True, help="Figure directory")
     args = parser.parse_args()
     data = pd.read_csv(args.features, index_col="sound_id")
     if not data.index.is_unique:
         raise ValueError("Expected one row per sound")
     matplotlib.rcParams.update({"pdf.fonttype": 42, "font.family": "DejaVu Sans",
                                 "text.color": BLACK, "axes.labelcolor": BLACK, "font.size": 8})
+    # Render English first so its Latin labels keep the original font metrics.
+    for en, out in [(True, args.out/"en"), (False, args.out)]:
+        if not en:
+            setup_japanese()
+        render(args, data, out, en)
+
+
+def render(args, data, out, en):
     fig = plt.figure(figsize=(WIDTH / 72, HEIGHT / 72))
-    plot_examples(fig, args, data)
-    plot_scatter(fig, data, "sokuon", 206)
-    plot_scatter(fig, data, "long", 338)
-    for x, name in [(97.5, "(a) Two whistle recordings"), (267, "(b) Word-final sokuon"),
-                    (399, "(c) Lengthening expression")]:
+    plot_examples(fig, args, data, en)
+    plot_scatter(fig, data, "sokuon", 206, en)
+    plot_scatter(fig, data, "long", 338, en)
+    headings = (["(a) Two whistle recordings", "(b) Word-final sokuon", "(c) Lengthening expression"]
+                if en else ["(a) 笛の音の録音例", "(b) 語末促音", "(c) 長音表現"])
+    for x, name in zip([97.5, 267, 399], headings):
         label(fig, x, 159, name, weight="bold", fontsize=8.25, ha="center")
-    label(fig, 179, 81, "Rate difference (percentage points)", fontsize=7.3, rotation=90,
-          va="center", ha="center")
-    label(fig, 333, 5.2, "log₂(active duration / source-type geometric mean)",
-          fontsize=8.0, ha="center")
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(args.out, facecolor="white", metadata={"CreationDate": None})
+    ytext = "Rate difference (percentage points)" if en else "使用率の差（ポイント）"
+    xtext = ("log₂(active duration / source-type geometric mean)" if en else
+             "log₂（活動区間長 / 音源種内の幾何平均）")
+    label(fig, 179, 81, ytext, fontsize=7.3, rotation=90, va="center", ha="center")
+    label(fig, 333, 5.2, xtext, fontsize=8.0, ha="center")
+    out.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out/"fig1.pdf", facecolor="white", metadata={"CreationDate": None})
     plt.close(fig)
 
 

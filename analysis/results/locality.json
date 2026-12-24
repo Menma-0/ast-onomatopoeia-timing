@@ -1,0 +1,172 @@
+{
+  "flow": {
+    "primary": 4352,
+    "all_responses": 79845,
+    "total_eligible_multivowel": 43944,
+    "same_first_last": 24618,
+    "at_least_100ms": 3683,
+    "spectral_eligible": 3671,
+    "two_listeners_and_spectral": 3270
+  },
+  "vowel_centroid": {
+    "recordings": 3268,
+    "source_types": 83,
+    "responses": 40430,
+    "same_ends": 23648,
+    "listener_recording_pairs": 15956,
+    "change_unit": "octave",
+    "sd_delta": 0.22438885982563,
+    "remaining_variance_fraction": 0.9573628557720771,
+    "F": 1.184582420040491,
+    "df_num": 4,
+    "df_den": 82,
+    "p": 0.32376148902603485,
+    "slopes": {
+      "a": {
+        "pp_per_within_sd": -0.698442524248482,
+        "ci95_low": -1.9624030303031124,
+        "ci95_high": 0.5655179818061484,
+        "pp_per_unit": -3.112643492155687,
+        "ci95_unit_low": -8.745545709479844,
+        "ci95_unit_high": 2.5202587251684685,
+        "leave_type_out_min": -1.0813948562753644,
+        "leave_type_out_max": -0.47620370794860983
+      },
+      "i": {
+        "pp_per_within_sd": 0.16463272501689982,
+        "ci95_low": -1.2262896017367915,
+        "ci95_high": 1.555555051770591,
+        "pp_per_unit": 0.7336938435572693,
+        "ci95_unit_low": -5.465019977773081,
+        "ci95_unit_high": 6.932407664887619,
+        "leave_type_out_min": -0.17163422026675215,
+        "leave_type_out_max": 0.44241635479766056
+      },
+      "u": {
+        "pp_per_within_sd": -1.1315542272462265,
+        "ci95_low": -3.159433372027382,
+        "ci95_high": 0.8963249175349295,
+        "pp_per_unit": -5.0428271177345625,
+        "ci95_unit_low": -14.080170354635882,
+        "ci95_unit_high": 3.994516119166759,
+        "leave_type_out_min": -1.4280132726788277,
+        "leave_type_out_max": -0.4682121231953962
+      },
+      "e": {
+        "pp_per_within_sd": 0.004843246166235679,
+        "ci95_low": -0.31199809290966646,
+        "ci95_high": 0.3216845852421378,
+        "pp_per_unit": 0.021584164962553443,
+        "ci95_unit_low": -1.3904348600555152,
+        "ci95_unit_high": 1.4336031899806219,
+        "leave_type_out_min": -0.05976555982266523,
+        "leave_type_out_max": 0.05047298830728323
+      },
+      "o": {
+        "pp_per_within_sd": 1.6605207803115722,
+        "ci95_low": -0.08043937309452276,
+        "ci95_high": 3.401480933717667,
+        "pp_per_unit": 7.400192601370423,
+        "ci95_unit_low": -0.35848202605526525,
+        "ci95_unit_high": 15.158867228796112,
+        "leave_type_out_min": 1.2232771910227642,
+        "leave_type_out_max": 2.050532441861668
+      }
+    },
+    "p_bonferroni_across_four": 1.0
+  },
+  "vowel_low": {
+    "recordings": 3268,
+    "source_types": 83,
+    "responses": 40430,
+    "same_ends": 23648,
+    "listener_recording_pairs": 15956,
+    "change_unit": "0.10 early minus late low-band ratio",
+    "sd_delta": 0.13003927138115592,
+    "remaining_variance_fraction": 0.07178007070041317,
+    "F": 0.8016136378323384,
+    "df_num": 4,
+    "df_den": 82,
+    "p": 0.5276235151621933,
+    "slopes": {
+      "a": {
+        "pp_per_within_sd": -2.9986389023954634,
+        "ci95_low": -7.192833118138449,
+        "ci95_high": 1.1955553133475214,
+        "pp_per_unit": -2.3059487111445,
+        "ci95_unit_low": -5.531277622323533,
+        "ci95_unit_high": 0.9193802000345337,
+        "leave_type_out_min": -3.9171173476139405,
+        "leave_type_out_max": -1.81121306744081
+      },
+      "i": {
+        "pp_per_within_sd": 0.02382319820067721,
+        "ci95_low": -3.4084378048934987,
+        "ci95_high": 3.4560842012948534,
+        "pp_per_unit": 0.018320002832720766,
+        "ci95_unit_low": -2.6210834378663073,
+        "ci95_unit_high": 2.657723443531749,
+        "leave_type_out_min": -1.4612612919189727,
+        "leave_type_out_max": 0.7345708584404544
+      },
+      "u": {
+        "pp_per_within_sd": 1.8001481222452216,
+        "ci95_low": -2.5540099535986394,
+        "ci95_high": 6.154306198089083,
+        "pp_per_unit": 1.3843111416464629,
+        "ci95_unit_low": -1.9640297323049616,
+        "ci95_unit_high": 4.732652015597888,
+        "leave_type_out_min": -0.2166022728264825,
+        "leave_type_out_max": 2.7367542601346955
+      },
+      "e": {
+        "pp_per_within_sd": -0.016233808700405895,
+        "ci95_low": -1.0709383147144054,
+        "ci95_high": 1.0384706973135935,
+        "pp_per_unit": -0.01248377396150064,
+        "ci95_unit_low": -0.8235499194511757,
+        "ci95_unit_high": 0.7985823715281745,
+        "leave_type_out_min": -0.2313052091722734,
+        "leave_type_out_max": 0.3157369488458309
+      },
+      "o": {
+        "pp_per_within_sd": 1.1909013906497166,
+        "ci95_low": -1.8272304389755283,
+        "ci95_high": 4.209033220274962,
+        "pp_per_unit": 0.9158013406266217,
+        "ci95_unit_low": -1.405137401623671,
+        "ci95_unit_high": 3.2367400828769144,
+        "leave_type_out_min": 0.7678955288820144,
+        "leave_type_out_max": 2.1620082378268948
+      }
+    },
+    "p_bonferroni_across_four": 1.0
+  },
+  "voiced_low": {
+    "recordings": 3670,
+    "source_types": 85,
+    "responses": 67491,
+    "same_ends": null,
+    "listener_recording_pairs": 22371,
+    "change_unit": "0.10 early minus late low-band ratio",
+    "sd_delta": 0.1293067444841381,
+    "remaining_variance_fraction": 0.07091001570950933,
+    "F": 0.6720147726094198,
+    "df_num": 1,
+    "df_den": 84,
+    "p": 0.4146700498775186,
+    "slopes": {
+      "initial_voiced_obstruent": {
+        "pp_per_within_sd": 1.3034266951669338,
+        "ci95_low": -1.858463236488221,
+        "ci95_high": 4.465316626822089,
+        "pp_per_unit": 1.0080113766430983,
+        "ci95_unit_low": -1.4372515864523963,
+        "ci95_unit_high": 3.453274339738593,
+        "leave_type_out_min": 0.1252510762336122,
+        "leave_type_out_max": 2.1878994485699987
+      }
+    },
+    "p_bonferroni_across_four": 1.0
+  }
+}

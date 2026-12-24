@@ -1,0 +1,201 @@
+{
+  "source": "https://github.com/KeisukeImoto/RWCPSSD_Onomatopoeia/blob/f5b652bec9d9efda02df883800b8621b8e9c08a4/README_jp.md",
+  "recordings": 4352,
+  "responses": {
+    "responses": 79845,
+    "matched_once": 79845,
+    "structure_ok": 79845,
+    "nonempty_nonsil": 79845,
+    "positive_finite": 79845,
+    "contiguous_from_zero": 79845,
+    "exact_jp_without_sil": 79668,
+    "lab_end_inside_file": 0,
+    "lab_end_exactly_file": 0,
+    "lab_end_within_5ms": 75138,
+    "lab_end_within_5ms_plus_one_sample": 79845,
+    "lab_end_within_10ms": 79845,
+    "last_nonsil_inside_file": 79845,
+    "joint_valid": 79668,
+    "at_least_two_non_sil_labels": 78263,
+    "internal_silence": 0,
+    "all_units_min40ms": 49235,
+    "two_simple_different_vowels_min40ms": 911,
+    "two_simple_different_vowels_min64ms": 616,
+    "four_simple_ABAB_different_vowels_min40ms": 128,
+    "four_simple_ABAB_different_vowels_min64ms": 91
+  },
+  "recording_coverage": {
+    "responses_any": 4352,
+    "responses_all": 4352,
+    "matched_once_any": 4352,
+    "matched_once_all": 4352,
+    "structure_ok_any": 4352,
+    "structure_ok_all": 4352,
+    "nonempty_nonsil_any": 4352,
+    "nonempty_nonsil_all": 4352,
+    "positive_finite_any": 4352,
+    "positive_finite_all": 4352,
+    "contiguous_from_zero_any": 4352,
+    "contiguous_from_zero_all": 4352,
+    "exact_jp_without_sil_any": 4352,
+    "exact_jp_without_sil_all": 4237,
+    "lab_end_within_5ms_any": 4095,
+    "lab_end_within_5ms_all": 4095,
+    "lab_end_within_5ms_plus_one_sample_any": 4352,
+    "lab_end_within_5ms_plus_one_sample_all": 4352,
+    "lab_end_within_10ms_any": 4352,
+    "lab_end_within_10ms_all": 4352,
+    "last_nonsil_inside_file_any": 4352,
+    "last_nonsil_inside_file_all": 4352,
+    "joint_valid_any": 4352,
+    "joint_valid_all": 4237,
+    "at_least_two_non_sil_labels_any": 4352,
+    "at_least_two_non_sil_labels_all": 3568,
+    "all_units_min40ms_any": 4187,
+    "two_simple_different_vowels_min40ms_any": 554,
+    "all_units_min40ms_all": 349,
+    "two_simple_different_vowels_min64ms_any": 375,
+    "four_simple_ABAB_different_vowels_min40ms_any": 89,
+    "four_simple_ABAB_different_vowels_min64ms_any": 59
+  },
+  "lab_end_minus_wav_end_ms": {
+    "min": 4.979167,
+    "q25": 5.0,
+    "median": 5.0,
+    "q75": 5.0,
+    "max": 5.020833
+  },
+  "recording_median_lab_end_minus_wav_end_ms": {
+    "min": 4.979167,
+    "q25": 5.0,
+    "median": 5.0,
+    "q75": 5.0,
+    "max": 5.020833
+  },
+  "repeated_same_recording_and_spelling": {
+    "all_exact_words": {
+      "total_answers": 78263,
+      "sound_word_pairs": 69938,
+      "recordings": 4352,
+      "types": 102,
+      "multirow_groups": 6233,
+      "multirow_answers": 14558,
+      "multirow_recordings": 2918,
+      "multirow_comparable_groups": 6233,
+      "same_internal_boundaries": 6233,
+      "largest_internal_boundary_range_ms": {
+        "min": 0.0,
+        "q25": 0.0,
+        "median": 0.0,
+        "q75": 0.0,
+        "max": 0.0
+      }
+    },
+    "two_simple_different_vowels": {
+      "total_answers": 1132,
+      "sound_word_pairs": 1107,
+      "recordings": 665,
+      "types": 70,
+      "multirow_groups": 24,
+      "multirow_answers": 49,
+      "multirow_recordings": 21,
+      "multirow_comparable_groups": 24,
+      "same_internal_boundaries": 24,
+      "largest_internal_boundary_range_ms": {
+        "min": 0.0,
+        "q25": 0.0,
+        "median": 0.0,
+        "q75": 0.0,
+        "max": 0.0
+      },
+      "all_units_min_40ms": {
+        "answers": 911,
+        "recordings": 554,
+        "types": 68,
+        "active_window_min_answers": 463,
+        "active_window_min_recordings": 283,
+        "active_window_min_types": 49
+      },
+      "all_units_min_64ms": {
+        "answers": 616,
+        "recordings": 375,
+        "types": 64,
+        "active_window_min_answers": 264,
+        "active_window_min_recordings": 164,
+        "active_window_min_types": 37
+      }
+    },
+    "four_simple_ABAB_different_vowels": {
+      "total_answers": 162,
+      "sound_word_pairs": 159,
+      "recordings": 115,
+      "types": 31,
+      "multirow_groups": 3,
+      "multirow_answers": 6,
+      "multirow_recordings": 3,
+      "multirow_comparable_groups": 3,
+      "same_internal_boundaries": 3,
+      "largest_internal_boundary_range_ms": {
+        "min": 0.0,
+        "q25": 0.0,
+        "median": 0.0,
+        "q75": 0.0,
+        "max": 0.0
+      },
+      "all_units_min_40ms": {
+        "answers": 128,
+        "recordings": 89,
+        "types": 25,
+        "active_window_min_answers": 113,
+        "active_window_min_recordings": 76,
+        "active_window_min_types": 22
+      },
+      "all_units_min_64ms": {
+        "answers": 91,
+        "recordings": 59,
+        "types": 17,
+        "active_window_min_answers": 42,
+        "active_window_min_recordings": 32,
+        "active_window_min_types": 15
+      }
+    }
+  },
+  "last_unit_overlap_with_active_interval": {
+    "other_final": {
+      "n": 43294,
+      "no_overlap": 17092,
+      "under_half": 25650,
+      "share": {
+        "min": 0.0,
+        "q25": 0.0,
+        "median": 0.21568627450980302,
+        "q75": 0.967741935483871,
+        "max": 1.0
+      }
+    },
+    "final_sokuon": {
+      "n": 25429,
+      "no_overlap": 16099,
+      "under_half": 20179,
+      "share": {
+        "min": 0.0,
+        "q25": 0.0,
+        "median": 0.0,
+        "q75": 0.16161616161616138,
+        "max": 1.0
+      }
+    },
+    "final_length_mark": {
+      "n": 10945,
+      "no_overlap": 1600,
+      "under_half": 3424,
+      "share": {
+        "min": 0.0,
+        "q25": 0.41481481481481397,
+        "median": 0.8166666666666667,
+        "q75": 1.0,
+        "max": 1.0
+      }
+    }
+  }
+}

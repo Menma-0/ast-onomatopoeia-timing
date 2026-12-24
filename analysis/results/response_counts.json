@@ -1,0 +1,64 @@
+{
+  "full": {
+    "submitted": [
+      [
+        3,
+        26301
+      ],
+      [
+        6,
+        157
+      ]
+    ],
+    "identifiable": [
+      [
+        2,
+        13
+      ],
+      [
+        3,
+        26288
+      ],
+      [
+        6,
+        157
+      ]
+    ],
+    "pairs": 26458,
+    "eligible_pairs": 26458,
+    "total": 79845,
+    "eligible_total": 79832,
+    "listeners": 623
+  },
+  "peak": {
+    "submitted": [
+      [
+        3,
+        18273
+      ],
+      [
+        6,
+        110
+      ]
+    ],
+    "identifiable": [
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        18268
+      ],
+      [
+        6,
+        110
+      ]
+    ],
+    "pairs": 18383,
+    "eligible_pairs": 18383,
+    "total": 55479,
+    "eligible_total": 55474,
+    "listeners": 620
+  }
+}

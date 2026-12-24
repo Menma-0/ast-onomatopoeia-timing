@@ -1,0 +1,102 @@
+# Sound duration and Japanese onomatopoeia within and across source types
+
+## Reproduction guide for R7
+
+The English and Japanese manuscripts use the same estimates. This directory contains the analysis scripts, two fixed lists of recording identifiers and 30 reference files of aggregate results. You can inspect the estimates and redraw Figs. 2, 3 and S5 from these files alone. Recomputing the analyses and rendering all figures requires both corpus inputs below.
+
+## Set up the environment
+
+Run the commands from this `analysis/` directory in Bash. We tested the complete workflow with Python 3.14.5 and the packages pinned in [base/requirements.txt](base/requirements.txt).
+
+```bash
+python3 -m venv "$HOME/.venvs/ast-r7"
+source "$HOME/.venvs/ast-r7/bin/activate"
+python -m pip install -r base/requirements.txt
+```
+
+For figures, keep the [plotting scripts](../LaTeX/scripts/README.md) in `../LaTeX/scripts/` relative to this directory. Install a Japanese font that Matplotlib can find, such as Noto Sans CJK JP or Hiragino Sans. Both language versions use kana in the examples.
+
+To draw only Figs. 2, 3 and S5 from the reference tables, run
+
+```bash
+python ../LaTeX/scripts/new_figures.py --results results --estimates-only --out "$HOME/ast-r7-plots"
+```
+
+## Prepare the corpus inputs
+
+1. Download the [fixed RWCP-SSD-Onomatopoeia ZIP](https://github.com/KeisukeImoto/RWCPSSD_Onomatopoeia/archive/f5b652bec9d9efda02df883800b8621b8e9c08a4.zip) (Okamoto et al., *Proc. DCASE Workshop*, pp. 125–129, 2020). Keep the archive zipped. The scripts use the written responses, phoneme codes, ratings and automatic alignments from this revision. The archive directory name must contain the commit identifier.
+2. Obtain the [RWCP Sound Scene Database in Real Acoustical Environments](https://doi.org/10.32130/src.RWCP-SSD) under the provider's terms. Supply all 8,542 recordings listed in [base/waveform_ids.txt](base/waveform_ids.txt) as 48 kHz mono, 16-bit PCM WAV files. Append `.wav` to each identifier beneath the waveform root, for example `drysrc/a1/cherry1/001.wav`. Preserve the original sample values and lengths.
+
+The repository excludes waveforms, annotation files and listener-level tables. Keep both inputs and regenerated outputs in local storage outside the repository. The full run temporarily extracts annotations and creates recording- and listener-level tables. The shell script removes its temporary directory on exit. The regenerated `results/alignment.json` retains one example with automatic segment boundaries for Fig. S1.
+
+## Recompute and check the results
+
+Replace the input paths below with the paths on your machine. The output directory must **not exist** when the run starts. Choose a new path for each run. Set `PLOTS=0` to skip drawing figures.
+
+```bash
+ZIP="/path/to/annotations.zip"
+WAV="/path/to/drysrc"
+OUT="$HOME/ast-r7-recalculated"
+PLOTS=1 PYTHON=python bash run.sh "$ZIP" "$WAV" "$OUT"
+```
+
+[run.sh](run.sh) regenerates the files under `$OUT/base/` and `$OUT/results/`. It then runs [code/check.py](code/check.py) against the 9 reference files in `base/` and 21 in `results/`. A successful check prints `30 tables checked.` The floating-point tolerances are 1e−6 relative and 1e−8 absolute. The comparison excludes environment metadata and the Fig. S1 example, which is omitted from the distributed JSON. With `PLOTS=1`, the scripts then save three main and five supplementary PDF figures per language in `$OUT/figures/` (Japanese) and `$OUT/figures/en/` (English). The numerical check does not compare PDF files.
+
+To repeat the numerical check without rerunning the analyses, use
+
+```bash
+python code/check.py "$OUT"
+```
+
+## Recording selection
+
+The 9,716 annotation files include 5,328 recordings with unique response sets. Of these, 4,354 appeared in the waveform inventory. These same 4,354 recordings had at least one response with both confidence and mean acceptance of 4 or higher. The scripts verify this match from the annotations and the fixed inventory. The separate comparison with identifiers from model training reported in the paper used local training records outside this package.
+
+[base/primary_sound_ids.json](base/primary_sound_ids.json) fixes the primary sample of 4,352 recordings in 102 source types. All 79,845 responses to these recordings enter the analysis regardless of rating. The sensitivity analysis in Table S2 restores the two additional matched recordings. The other 974 recordings contribute to checks of selection and response rates only. We did not analyze their waveforms.
+
+The remaining 4,188 waveforms in the inventory belong to 645 shared response sets. For Tables S5 and S14, `base/shared_sets.py` averages the available waveforms' durations in seconds before taking logs and averages terminal levels in dB. Each set contributes one observation before the type-size restriction. H4 requires one detected onset in every available waveform of a set. The script saves these pooled values in temporary storage for `code/selection_contrasts.py`.
+
+## Find the reported estimates
+
+Paths in this table apply to the reference files and to the corresponding files under `$OUT`. W denotes the within-group slope, B the between-group slope and D their difference, W − B. Contrasts use the unrounded slopes and their covariance. Subtracting the rounded numbers in a printed table may change the last digit.
+
+| Manuscript or supplement | Files |
+| --- | --- |
+| Recording flow, waveform coverage and ratings, Tables 1, S1 and S2 | `base/sample_flow.json`, `base/sample_coverage.csv`, `base/sensitivity.csv`, `base/sensitivity.json`, `results/selection.json` |
+| Counts of responses per listener–recording pair and eligible pairs for the peak analysis | `results/response_counts.json`, `results/peak_denominators.json` |
+| Main models, H1–H5, Table S13 and Figs. S2–S4 | `base/reference_results.json`, `base/submission_results.json` |
+| Duration contrasts, terminal level, decay rate and pooled response sets, Tables S3–S5 | `base/duration_contrasts.json`, `base/terminal_decay.json`, `base/shared_sets.json`, `results/selection_contrasts.csv` |
+| First-vowel proportions, Table S6 and Fig. 3 | `results/vowel_joint.csv`, `results/vowel_slopes.csv`, `results/vowel_check.csv`, `results/vowel_leave_one_out.csv` |
+| Spectral measurements by source type and influence checks | `results/vowel_sources.csv`, `results/vowel_influence.csv` |
+| Candidate fundamental frequency and periodicity screening | `results/f0_summary.json`, `results/f0_by_type.csv`, `results/f0_support.csv` |
+| Temporal position and two-onset analyses, Tables S7 and S8, and alignment checks for Fig. S1 | `results/locality.json`, `results/events.json`, `results/alignment.json` |
+| Duration thresholds, weighting, clustering and group omissions, Table S9 and p. S7 | `results/contrast_sensitivity.csv`, `results/duration_deletions.csv` |
+| Duration ratios, range restrictions and curvature, Tables S10–S12, Figs. 2 and S5 | `results/duration_check.csv`, `results/alt_curve.csv` |
+| Sample selection, equal recording weights and grouping by family, Tables S14 and S15 | `results/selection_contrasts.csv`, `results/duration_check.csv`, `results/vowel_regrouped.csv` |
+
+### Duration and terminal level
+
+- In Table S3, `within_minus_between` in `base/duration_contrasts.json` gives the two-sided unadjusted and Holm-adjusted p values for H1 and H4. We adjusted these two exploratory contrasts separately from the five within-type tests for H1–H5.
+- For Table S9, `code/contrast_sensitivity.py` fits 13 combinations of outcome and analysis condition. The columns `top_share` and `top5_share` measure the percentage of weighted within-type variation in the duration predictor contributed by the largest contributor and the five largest contributors. `code/influence_r6.py` also refits the duration contrasts after omitting one type or family at a time. The 291 intervals in `duration_deletions.csv` are pointwise.
+- `code/reextract.py` remeasures all 4,354 matched recordings with unique response sets. In `results/duration_check.csv`, select `sample=restore` and `fit=linear` for that check in Tables S2 and S14. The extra two recordings both have multiple onsets, so H4 is unchanged.
+- For Tables S10–S12, `code/duration_check.py` and `code/alt_curve.py` compare linear and curved relationships. In `duration_check.csv`, `H1_raw` omits adjustment for terminal level. The samples `full`, `span`, `overlap`, `middle90` and `middle80` denote the primary sample, types spanning at least a doubling, the common range, and the overlap of the central 90% and 80% ranges. The ratio is 100 × W/B, with Fieller bounds where finite.
+- For Tables S4 and S14, [code/selection_contrasts.py](code/selection_contrasts.py) produces 15 rows in `results/selection_contrasts.csv`. H2 reports W, B and D on a common scale of **percentage points per dB** of terminal level, adjusting for duration. The seven rows each for H1 and H4 use **percentage points per doubling** of active duration. H1 adjusts for terminal level. H4 uses recordings with one detected onset.
+
+| `condition` | Interpretation in `selection_contrasts.csv` |
+| --- | --- |
+| `primary` | Original type definitions and equal total weight per type |
+| `at_most_half_unmatched` | At most half of the unique-response candidates in a type lack waveforms |
+| `all_retained` | Every candidate in the type entered the primary sample |
+| `some_unmatched` | At least one candidate in the type lacks a waveform |
+| `primary_plus_shared_sets` | Add one observation per eligible shared set before applying the type-size criterion |
+| `equal_recording` | Give every recording equal weight |
+| `same_rows_by_family` | Keep the original eligible recordings and recompute means, deviations and weights by family |
+
+The coverage conditions overlap. For instance, `c4/phone3` has four matched recordings, three in the primary sample. It belongs to neither `all_retained` nor `some_unmatched`. For family grouping, the code removes trailing digits within each category and merges `c1/bells` with `c1/bell`. Tables S14 and S15 use pointwise 95% intervals based on CR1 standard errors clustered by group and a t distribution with G − 1 degrees of freedom for G groups.
+
+### First vowels and temporal position
+
+- In `results/response_counts.json`, each bin gives the number of responses per listener–recording pair followed by the number of pairs. `submitted` counts all responses and `identifiable` counts those with an identifiable first vowel.
+- In Table S6, `scope` distinguishes `within`, `between` and `within_minus_between`. The `clusters` column distinguishes source-type clustering (`type`) from two-way clustering by source type and listener (`type_listener`). For individual vowels, `pp_oct` gives the percentage-point difference per doubling of frequency. The bounds `lo` and `hi` form a pointwise 95% interval. `code/vowel_check.py` refits the models for three samples and after each of 92 single-type omissions.
+- For Table S15, `code/selection_contrasts.py` holds the 3,036 recordings with a prominent spectral peak fixed. In `results/vowel_regrouped.csv`, `grouping=type` uses 92 source types and `grouping=family` uses 52 families. The column `holm5` adjusts across the five vowels separately for each grouping.
+- For Table S7, the three comparisons of the first and second halves use `p` in `results/locality.json`. The two-onset comparison uses `model.wild.p_joint` in `results/events.json`. The field `p_bonferroni_across_four` adjusts across these four exploratory tests. Use the value under `model.wild` for the two-onset comparison. For Table S8, `model.wild.p_vowels_unadjusted` and `model.wild.p_vowels_bonferroni` give the individual vowel tests and `model.per_octave_pp` gives the estimates and intervals.

@@ -1,0 +1,102 @@
+{
+  "flow": {
+    "onsets_two": {
+      "recordings": 655,
+      "source_types": 62
+    },
+    "enough_time": {
+      "recordings": 326,
+      "source_types": 50
+    },
+    "two_reliable_peaks": {
+      "recordings": 171,
+      "source_types": 39
+    },
+    "two_or_more_eligible_listeners": {
+      "recordings": 170,
+      "source_types": 39
+    },
+    "final": {
+      "recordings": 158,
+      "source_types": 27,
+      "n_mult": 2527,
+      "same_ends": 1539,
+      "listener_recording_pairs": 903,
+      "window_ms_quartiles": [
+        70.0,
+        98.33333333333333,
+        100.0
+      ],
+      "zero_frequency_difference": 18,
+      "types_with_frequency_variation": 26,
+      "types_with_response_variation": 27
+    }
+  },
+  "model": {
+    "df": [
+      4,
+      26
+    ],
+    "F": 12.687474106270306,
+    "p": 7.425680289119231e-06,
+    "p_bonferroni_across_four": 2.9702721156476923e-05,
+    "wild": {
+      "seed": 527,
+      "draws": 99999,
+      "p_joint": 0.00514,
+      "p_bonferroni_across_four": 0.02056,
+      "p_vowels_unadjusted": {
+        "a": 0.88082,
+        "i": 0.0173,
+        "u": 0.06761,
+        "e": 0.10587,
+        "o": 0.11074
+      },
+      "p_vowels_bonferroni": {
+        "a": 1.0,
+        "i": 0.0865,
+        "u": 0.33805,
+        "e": 0.52935,
+        "o": 0.5537000000000001
+      }
+    },
+    "within_octaves_sd": 1.2439505281414698,
+    "per_octave_pp": {
+      "a": {
+        "b": -0.32373956141916665,
+        "lower": -4.487082430932427,
+        "upper": 3.8396033080940932,
+        "omit_one_min": -1.3881289246911457,
+        "omit_one_max": 1.5984124511460251
+      },
+      "i": {
+        "b": 4.580478834597749,
+        "lower": 1.1782388555715335,
+        "upper": 7.982718813623965,
+        "omit_one_min": 2.7802448135497686,
+        "omit_one_max": 5.141059772513828
+      },
+      "u": {
+        "b": -2.281473545677543,
+        "lower": -4.560407691429932,
+        "upper": -0.0025393999251543953,
+        "omit_one_min": -2.6666514906900995,
+        "omit_one_max": -1.4504032760723093
+      },
+      "e": {
+        "b": -0.45214987462909684,
+        "lower": -1.1043652834577546,
+        "upper": 0.20006553419956097,
+        "omit_one_min": -0.6808754128918119,
+        "omit_one_max": -0.27094673398958613
+      },
+      "o": {
+        "b": -1.523115852871941,
+        "lower": -3.198768827178583,
+        "upper": 0.15253712143470088,
+        "omit_one_min": -1.9943594554086248,
+        "omit_one_max": -1.0311303611138822
+      }
+    }
+  }
+}

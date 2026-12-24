@@ -1,0 +1,63 @@
+{
+  "n_primary": 4352,
+  "duration_checks": 4352,
+  "method": "Median repetition frequency; a candidate F0 only. Both screens use f0_hz.",
+  "periodicity": "Normalized square difference function adapted from McLeod & Wyvill (ICMC 2005)",
+  "sampling_hz": 48000,
+  "frame_samples": 3072,
+  "hop_samples": 768,
+  "active_interval": "30 dB RMS trimming; use full frames only",
+  "frame_level_relative_to_max_db": -20.0,
+  "frame_peak_pick": "Shortest positive local peak at least 92% of maximum, quadratic interpolation. Max lag 960.",
+  "competitor": "Reject if clarity gap to a rival peak is too small. A rival lies more than 0.08 periods away from any positive integer multiple.",
+  "hz_range": [
+    80.0,
+    4000.0
+  ],
+  "rules": {
+    "eligible": {
+      "clarity": 0.65,
+      "gap": 0.05,
+      "min_frames": 3,
+      "share": 0.5,
+      "stable": 0.75
+    },
+    "strict": {
+      "clarity": 0.8,
+      "gap": 0.1,
+      "min_frames": 4,
+      "share": 0.7,
+      "stable": 0.9
+    }
+  },
+  "stability": "Fraction within one semitone of the candidate median. Strict must also pass eligible and both medians must be within one semitone.",
+  "insufficient_audible_frames": 599,
+  "results": {
+    "eligible": {
+      "screen_passed": 574,
+      "types_with_passed": 37,
+      "sample_after_min_2": 569,
+      "types_after_min_2": 32,
+      "hz_quantiles_0_25_50_75_100": [
+        102.15033091557306,
+        2532.703515781148,
+        3165.996835242285,
+        3381.2935765336156,
+        3709.324372238696
+      ]
+    },
+    "strict": {
+      "screen_passed": 372,
+      "types_with_passed": 15,
+      "sample_after_min_2": 365,
+      "types_after_min_2": 8,
+      "hz_quantiles_0_25_50_75_100": [
+        119.17693185413853,
+        2652.0806529543383,
+        3185.609850965313,
+        3352.3727921483487,
+        3707.7559518233497
+      ]
+    }
+  }
+}
