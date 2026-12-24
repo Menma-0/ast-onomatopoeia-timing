@@ -1,16 +1,18 @@
 # Sound duration and Japanese onomatopoeia within and across source types
 
-## Reproduction guide for R7
+## Reproduction guide for R8
 
-The English and Japanese manuscripts use the same estimates. This directory contains the analysis scripts, two fixed lists of recording identifiers and 30 reference files of aggregate results. You can inspect the estimates and redraw Figs. 2, 3 and S5 from these files alone. Recomputing the analyses and rendering all figures requires both corpus inputs below.
+The English and Japanese manuscripts use the same estimates. The main comparisons concern how rates of word-final sokuon (H1) and lengthening (H4) vary with active sound duration within and between source types.
+
+The package includes two fixed lists of recording identifiers, 36 aggregate files for [run.sh](run.sh) and one [separate set of diagnostic results](results/additional/diagnostics.json). The reference tables suffice to inspect the estimates and redraw Figs. 2, 3 and S5. Recomputing the analyses and rendering every figure requires the two corpus inputs below.
 
 ## Set up the environment
 
 Run the commands from this `analysis/` directory in Bash. We tested the complete workflow with Python 3.14.5 and the packages pinned in [base/requirements.txt](base/requirements.txt).
 
 ```bash
-python3 -m venv "$HOME/.venvs/ast-r7"
-source "$HOME/.venvs/ast-r7/bin/activate"
+python3 -m venv "$HOME/.venvs/ast-r8"
+source "$HOME/.venvs/ast-r8/bin/activate"
 python -m pip install -r base/requirements.txt
 ```
 
@@ -19,7 +21,7 @@ For figures, keep the [plotting scripts](../LaTeX/scripts/README.md) in `../LaTe
 To draw only Figs. 2, 3 and S5 from the reference tables, run
 
 ```bash
-python ../LaTeX/scripts/new_figures.py --results results --estimates-only --out "$HOME/ast-r7-plots"
+python ../LaTeX/scripts/new_figures.py --results results --estimates-only --out "$HOME/ast-r8-plots"
 ```
 
 ## Prepare the corpus inputs
@@ -36,11 +38,11 @@ Replace the input paths below with the paths on your machine. The output directo
 ```bash
 ZIP="/path/to/annotations.zip"
 WAV="/path/to/drysrc"
-OUT="$HOME/ast-r7-recalculated"
+OUT="$HOME/ast-r8-recalculated"
 PLOTS=1 PYTHON=python bash run.sh "$ZIP" "$WAV" "$OUT"
 ```
 
-[run.sh](run.sh) regenerates the files under `$OUT/base/` and `$OUT/results/`. It then runs [code/check.py](code/check.py) against the 9 reference files in `base/` and 21 in `results/`. A successful check prints `30 tables checked.` The floating-point tolerances are 1e−6 relative and 1e−8 absolute. The comparison excludes environment metadata and the Fig. S1 example, which is omitted from the distributed JSON. With `PLOTS=1`, the scripts then save three main and five supplementary PDF figures per language in `$OUT/figures/` (Japanese) and `$OUT/figures/en/` (English). The numerical check does not compare PDF files.
+[run.sh](run.sh) regenerates the files under `$OUT/base/` and `$OUT/results/`. It then runs [code/check.py](code/check.py) against the 9 reference files in `base/` and 27 in `results/`. A successful check prints `36 tables checked.` The floating-point tolerances are 1e−6 relative and 1e−8 absolute. The comparison excludes environment metadata and the Fig. S1 example, which is omitted from the distributed JSON. With `PLOTS=1`, the scripts then save three main and five supplementary PDF figures per language in `$OUT/figures/` (Japanese) and `$OUT/figures/en/` (English). The numerical check does not compare PDF files.
 
 To repeat the numerical check without rerunning the analyses, use
 
@@ -48,23 +50,38 @@ To repeat the numerical check without rerunning the analyses, use
 python code/check.py "$OUT"
 ```
 
+### Independent checks for the supplement
+
+Use a second new output directory for the [independent calculations](code/additional/README.md). These cover the logit models, sign-flip tests, alternative frequency bands and the acceptance-rating check on pp. S11, S12 and S14. This command compares its own output with [results/additional/diagnostics.json](results/additional/diagnostics.json) separately from the 36-file comparison.
+
+```bash
+EXTRA="$HOME/ast-r8-additional"
+python code/additional/run.py "$ZIP" "$WAV" "$EXTRA"
+```
+
+The five within-type vowel models can also be checked from the distributed aggregates alone. This mode tests only the within-type results and omits the six-test correction that also needs the between-type results.
+
+```bash
+python code/additional/run.py --within-only
+```
+
 ## Recording selection
 
-The 9,716 annotation files include 5,328 recordings with unique response sets. Of these, 4,354 appeared in the waveform inventory. These same 4,354 recordings had at least one response with both confidence and mean acceptance of 4 or higher. The scripts verify this match from the annotations and the fixed inventory. The separate comparison with identifiers from model training reported in the paper used local training records outside this package.
+The 9,716 annotation files include 5,328 recordings with unique response sets. Of these, 4,354 appeared in the waveform inventory. These same 4,354 recordings had at least one response with both confidence and mean acceptance of 4 or higher. For this comparison, [ratings.py](code/ratings.py) averages all acceptance rows for each response, including repeated ratings by the same person. The separate diagnostic on p. S12 averages within rater first and gives each rater equal weight. Both calculations keep the inventory fixed. The separate comparison with identifiers from model training reported in the paper used local training records outside this package.
 
-[base/primary_sound_ids.json](base/primary_sound_ids.json) fixes the primary sample of 4,352 recordings in 102 source types. All 79,845 responses to these recordings enter the analysis regardless of rating. The sensitivity analysis in Table S2 restores the two additional matched recordings. The other 974 recordings contribute to checks of selection and response rates only. We did not analyze their waveforms.
+[base/primary_sound_ids.json](base/primary_sound_ids.json) fixes the primary sample of 4,352 recordings in 102 source types. All 79,845 responses to these recordings enter the analysis regardless of rating. The sensitivity analysis in Table S2 restores the two additional matched recordings. The 974 recordings absent from the waveform inventory contribute only to annotation-based checks of selection and response rates. All acoustic analyses use the original waveform inventory.
 
 The remaining 4,188 waveforms in the inventory belong to 645 shared response sets. For Tables S5 and S14, `base/shared_sets.py` averages the available waveforms' durations in seconds before taking logs and averages terminal levels in dB. Each set contributes one observation before the type-size restriction. H4 requires one detected onset in every available waveform of a set. The script saves these pooled values in temporary storage for `code/selection_contrasts.py`.
 
 ## Find the reported estimates
 
-Paths in this table apply to the reference files and to the corresponding files under `$OUT`. W denotes the within-group slope, B the between-group slope and D their difference, W − B. Contrasts use the unrounded slopes and their covariance. Subtracting the rounded numbers in a printed table may change the last digit.
+The table lists the reference files. The corresponding regenerated files have the same paths under `$OUT`, except for `results/additional/diagnostics.json`, which is written to `$EXTRA/diagnostics.json`. W denotes the within-group slope, B the between-group slope and D their difference, W − B. Contrasts use the unrounded slopes and their covariance. Subtracting the rounded numbers in a printed table may change the last digit.
 
 | Manuscript or supplement | Files |
 | --- | --- |
 | Recording flow, waveform coverage and ratings, Tables 1, S1 and S2 | `base/sample_flow.json`, `base/sample_coverage.csv`, `base/sensitivity.csv`, `base/sensitivity.json`, `results/selection.json` |
 | Counts of responses per listener–recording pair and eligible pairs for the peak analysis | `results/response_counts.json`, `results/peak_denominators.json` |
-| Main models, H1–H5, Table S13 and Figs. S2–S4 | `base/reference_results.json`, `base/submission_results.json` |
+| Models for H1–H5, Table S13 and Figs. S2–S4 | `base/reference_results.json`, `base/submission_results.json` |
 | Duration contrasts, terminal level, decay rate and pooled response sets, Tables S3–S5 | `base/duration_contrasts.json`, `base/terminal_decay.json`, `base/shared_sets.json`, `results/selection_contrasts.csv` |
 | First-vowel proportions, Table S6 and Fig. 3 | `results/vowel_joint.csv`, `results/vowel_slopes.csv`, `results/vowel_check.csv`, `results/vowel_leave_one_out.csv` |
 | Spectral measurements by source type and influence checks | `results/vowel_sources.csv`, `results/vowel_influence.csv` |
@@ -73,6 +90,10 @@ Paths in this table apply to the reference files and to the corresponding files 
 | Duration thresholds, weighting, clustering and group omissions, Table S9 and p. S7 | `results/contrast_sensitivity.csv`, `results/duration_deletions.csv` |
 | Duration ratios, range restrictions and curvature, Tables S10–S12, Figs. 2 and S5 | `results/duration_check.csv`, `results/alt_curve.csv` |
 | Sample selection, equal recording weights and grouping by family, Tables S14 and S15 | `results/selection_contrasts.csv`, `results/duration_check.csv`, `results/vowel_regrouped.csv` |
+| Terminal-level adjustment on identical recordings, Table S16 | `results/terminal_adjustment.csv` |
+| Response order and confidence, Tables S18 and S19 and the Fig. 1 examples | `results/response_sensitivity.csv`, `results/response_diagnostics.json`, `results/paired_slot_differences.csv` |
+| Frame settings and active intervals at recording boundaries, Tables S20 and S21 | `results/frame_sensitivity.csv`, `results/duration_support.csv` |
+| Independent checks on pp. S11, S12 and S14, including Tables S17 and S22 | `results/additional/diagnostics.json` |
 
 ### Duration and terminal level
 
@@ -93,6 +114,15 @@ Paths in this table apply to the reference files and to the corresponding files 
 | `same_rows_by_family` | Keep the original eligible recordings and recompute means, deviations and weights by family |
 
 The coverage conditions overlap. For instance, `c4/phone3` has four matched recordings, three in the primary sample. It belongs to neither `all_retained` nor `some_unmatched`. For family grouping, the code removes trailing digits within each category and merges `c1/bells` with `c1/bell`. Tables S14 and S15 use pointwise 95% intervals based on CR1 standard errors clustered by group and a t distribution with G − 1 degrees of freedom for G groups.
+
+### Supplementary checks of duration and response coding
+
+The four supplementary scripts below use the same 4,352 recordings as their starting point. In the primary H4 model, 2,191 single-onset recordings from 78 source types remain after applying the minimum of two recordings per type. Each type receives equal total weight. Pointwise 95% intervals use CR1 standard errors clustered by type and a t distribution with G − 1 degrees of freedom. H1 and H4 slopes are in percentage points per doubling of duration.
+
+- **Table S16.** [terminal_adjustment.py](code/terminal_adjustment.py) fits each outcome with and without both components of terminal level on identical recordings. The samples are `all` and `single_onset`. The row `adjusted_minus_unadjusted` uses the difference of the two models’ corrected contributions from each type to retain the covariance between estimates.
+- **Tables S18 and S19.** [response_sensitivity.py](code/response_sensitivity.py) reads the three response positions in file order. No preference ranking is assumed. In `max_confidence`, ties share the weight of one triple. The script averages triples within listener and recording, then listeners within recording. The `peak_o` estimates use identifiable first vowels and express percentage points per doubling of peak frequency. Each paired contrast uses the difference in rates for the same recording, earlier position minus later position. The column `holm9_W` adjusts the nine within-type tests across three position pairs and three outcomes. In `response_diagnostics.json`, position 0 pools all three entries. The `whistles` field gives aggregate counts for the two examples in Fig. 1.
+- **Table S20.** [frame_sensitivity.py](code/frame_sensitivity.py) recomputes active duration and terminal level at a fixed −30 dB threshold. Window lengths are 2,048, 1,024, 512 and 256 samples and the hop is one quarter of the window. The onset counts from the original untrimmed waveforms stay fixed. `H2_per_dB` reports percentage points per dB of terminal level.
+- **Table S21.** [duration_support.py](code/duration_support.py) checks the active interval against the recording edges. The row `end_inside` excludes intervals that reach the end of the recording. The row `both_inside` excludes intervals that reach either edge. The separate `varying_duration_types` analysis excludes types with constant duration. Every restriction is followed by the two-recording minimum per type. For H4, `pos`, `neg` and `zero` count the signs of the within-type covariances among types with varying duration.
 
 ### First vowels and temporal position
 

@@ -25,3 +25,10 @@ analysis/results/*
 !/figures/
 figures/*
 !/figures/figS[1-5].pdf
+!/analysis/code/additional/
+/analysis/code/additional/*
+!/analysis/code/additional/*.py
+!/analysis/code/additional/README.md
+!/analysis/results/additional/
+/analysis/results/additional/*
+!/analysis/results/additional/diagnostics.json

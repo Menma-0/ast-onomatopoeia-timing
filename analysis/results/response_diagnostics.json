@@ -1,0 +1,52 @@
+{
+  "distinct_spellings_per_triple": {
+    "3": 26614,
+    "2": 1
+  },
+  "top_confidence_tie_count": {
+    "3": 4092,
+    "2": 7601,
+    "1": 14922
+  },
+  "mean_confidence": {
+    "1": 3.800112718391884,
+    "2": 3.2550065752395265,
+    "3": 2.7585196317865863
+  },
+  "median_by_slot_0_all": {
+    "0": {
+      "nforms": 16.0,
+      "modal_fraction": 0.1111111111111111
+    },
+    "1": {
+      "nforms": 6.0,
+      "modal_fraction": 0.2
+    },
+    "2": {
+      "nforms": 6.0,
+      "modal_fraction": 0.16666666666666666
+    },
+    "3": {
+      "nforms": 6.0,
+      "modal_fraction": 0.16666666666666666
+    }
+  },
+  "whistles": {
+    "c3/whistle3/034": {
+      "modal": "ピッ",
+      "entries": 7,
+      "denominator": 21,
+      "distinct_workers_including_modal": 7,
+      "workers": 7,
+      "first_slot_modal_count": 7
+    },
+    "c3/whistle3/092": {
+      "modal": "ピー",
+      "entries": 6,
+      "denominator": 21,
+      "distinct_workers_including_modal": 6,
+      "workers": 7,
+      "first_slot_modal_count": 6
+    }
+  }
+}

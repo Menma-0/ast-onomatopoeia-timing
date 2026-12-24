@@ -1,44 +1,81 @@
-"""Compare regenerated aggregate tables. Input files stay local."""
+"""Check the 36 aggregate files from run.sh against the published references."""
+
+import argparse
 import json
 import math
-import sys
 from pathlib import Path
+
 import pandas as pd
 
-def compare(ref,got,key):
-    if isinstance(ref,dict):
-        if got.keys()!=ref.keys():
-            raise AssertionError(f"{key} fields differ: {got.keys() ^ ref.keys()}")
+ROOT = Path(__file__).resolve().parents[1]
+COUNTS = {"base": 9, "results": 27}
+RTOL = 1e-6
+ATOL = 1e-8
+
+
+def compare(ref, got, key):
+    if isinstance(ref, dict):
+        if ref.keys() != got.keys():
+            raise AssertionError(f"{key} fields differ: {ref.keys() ^ got.keys()}")
         for k in ref:
-            compare(ref[k],got[k],key+'/'+k)
-    elif isinstance(ref,list):
-        if len(got)!=len(ref):raise AssertionError(key)
-        for j,(a,b) in enumerate(zip(ref,got)):
-            compare(a,b,key+'/'+str(j))
-    elif isinstance(ref,float):
-        if not math.isclose(ref,got,rel_tol=1e-6,abs_tol=1e-8):
+            compare(ref[k], got[k], f"{key}/{k}")
+    elif isinstance(ref, list):
+        if len(got) != len(ref):
+            raise AssertionError(f"{key}: expected {len(ref)} entries, found {len(got)}")
+        for i, (a, b) in enumerate(zip(ref, got)):
+            compare(a, b, f"{key}/{i}")
+    elif isinstance(ref, float):
+        if not math.isclose(ref, got, rel_tol=RTOL, abs_tol=ATOL):
             raise AssertionError(f"{key}: {ref} vs {got}")
-    elif ref!=got:
+    elif ref != got:
         raise AssertionError(f"{key}: {ref} vs {got}")
 
-def main(out):
-    root=Path(__file__).resolve().parents[1]
-    n=0
-    for folder in ['base','results']:
-        for p in sorted((root/folder).iterdir()):
-            if p.suffix not in {'.json','.csv'} or p.name=='primary_sound_ids.json':continue
-            q=out/folder/p.name
-            if p.suffix=='.csv':
-                pd.testing.assert_frame_equal(pd.read_csv(p),pd.read_csv(q),rtol=1e-6,atol=1e-8)
-            else:
-                a,b=(json.loads(i.read_text(encoding='utf-8')) for i in (p,q))
-                if q.name=='alignment.json': b.pop('illustration')
-                if p.name=='reference_results.json':
-                    a.pop('environment');b.pop('environment')
-                compare(a,b,p.name)
-            n+=1
-            print("OK",p.name)
-    print(n,"tables checked.")
 
-if __name__=='__main__':
-    main(Path(sys.argv[1]))
+def check_file(reference, generated):
+    if reference.suffix == ".csv":
+        pd.testing.assert_frame_equal(
+            pd.read_csv(reference),
+            pd.read_csv(generated),
+            rtol=RTOL,
+            atol=ATOL,
+            obj=reference.name,
+        )
+        return
+
+    ref, got = (json.loads(path.read_text(encoding="utf-8")) for path in (reference, generated))
+    if reference.name == "alignment.json":
+        # Only the local run contains the example used to draw Fig. S1.
+        got.pop("illustration")
+    if reference.name == "reference_results.json":
+        ref.pop("environment")
+        got.pop("environment")
+    compare(ref, got, reference.name)
+
+
+def main(out):
+    checked = 0
+    for folder, count in COUNTS.items():
+        # The two fixed identifier lists are inputs. The separate command in
+        # code/additional/ verifies its own output under results/additional/.
+        references = sorted(
+            p
+            for p in (ROOT / folder).iterdir()
+            if p.is_file()
+            and p.suffix in {".json", ".csv"}
+            and p.name != "primary_sound_ids.json"
+        )
+        if len(references) != count:
+            raise ValueError(
+                f"Expected {count} reference files in {folder}, found {len(references)}"
+            )
+        for reference in references:
+            check_file(reference, out / folder / reference.name)
+            checked += 1
+            print("OK", reference.name)
+    print(checked, "tables checked.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path, help="Output directory from run.sh")
+    main(parser.parse_args().output)
