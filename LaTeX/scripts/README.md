@@ -1,4 +1,4 @@
-# R8の図の再生成 / Reproducing the R8 figures
+# R9の図の再生成 / Reproducing the R9 figures
 
 ## 全図 / All figures
 
@@ -10,11 +10,11 @@ From the `analysis` directory, use the environment and corpus inputs described i
 PLOTS=1 PYTHON=python bash run.sh /path/to/annotations.zip /path/to/drysrc /path/to/recalculated
 ```
 
-本文3図と補足5図を言語別に保存する。下表の出力先は再計算先からの、原稿内の位置はR8のルートからの相対パス。再計算しても原稿中のPDFは変更されない。
+本文3図と補足5図を言語別に保存する。下表の出力先は再計算先からの、原稿内の位置はR9のルートからの相対パス。再計算しても原稿中のPDFは変更されない。
 
 Each language has three main figures and five supplementary figures. Running the analysis leaves the manuscript PDFs untouched.
 
-| 言語 / Language | 再計算先 / Relative to the new output directory | 原稿内 / Relative to the R8 root |
+| 言語 / Language | 再計算先 / Relative to the new output directory | 原稿内 / Relative to the R9 root |
 | --- | --- | --- |
 | 日本語 | `figures/` | `LaTeX/figures/` |
 | English | `figures/en/` | `LaTeX/en/figures/` |

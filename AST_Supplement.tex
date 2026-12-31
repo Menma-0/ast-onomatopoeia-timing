@@ -21,7 +21,7 @@
 Yuta Tsuji, Yuta Yamauchi, Naoto Wakatsuki, and Keiichi Zempo
 
 \blocktitle{Waveform coverage and response ratings}
-We grouped 9,716 Japanese RWCP-SSD-Onomatopoeia files by the ordered sequence of listener IDs and spellings. For the 5,328 sets unique to one recording, we compared ratings with waveform availability in our local copy of RWCP-SSD (Table~S1). A response qualified if the author’s confidence and the mean acceptance rating by other listeners were both at least 4 on scales from 1 to 5.
+We grouped 9,716 Japanese RWCP-SSD-Onomatopoeia files by the sequence of listener IDs and spellings. For the 5,328 sets unique to one recording, we checked ratings against our local collection of 8,542 RWCP-SSD waveforms (Table~S1). A response qualified if the respondent’s confidence and mean acceptance by other listeners were both at least 4 on scales from 1 to 5.
 
 \textbf{Table S1.} Waveform availability among recordings with unique response sets. Counts refer to recordings.
 \par\vspace{0pt}
@@ -29,7 +29,7 @@ We grouped 9,716 Japanese RWCP-SSD-Onomatopoeia files by the ordered sequence of
 \toprule
 Response ratings and file availability & Matched & Unmatched & Total \\
 \midrule
-At least one met both thresholds & 4,354 & 0 & 4,354 \\
+At least one response known to meet both thresholds & 4,354 & 0 & 4,354 \\
 Acceptance file present, no qualifying response recorded & 0 & 955 & 955 \\
 Acceptance file absent & 0 & 19 & 19 \\
 \midrule
@@ -66,7 +66,7 @@ All matched singletons & 4,354 / 102 & $-6.10$ & $[-8.19,-4.01]$ & \multicolumn{
 
 \textbf{Type subsets.} For each type, the denominator was the number of recordings with unique response sets. Row 2 excludes six types with more than half of their candidates unmatched. Rows 3 and 4 use retained recordings from types with complete retention and types with at least one unmatched candidate, respectively. One type (\texttt{c4/phone3}) falls into neither group because all four candidates had waveforms and only three entered the primary sample.
 
-\textbf{Additional matched recordings.} We could not assess the effect of the 974 unmatched recordings. For row 5 we computed spectra for two recordings absent from the spectral table (\texttt{b1/particl1/087} and \texttt{c4/phone3/042}). Both had multiple onsets, leaving H4 unchanged. The H1 slopes were $-6.10$ points within and $-15.87$ between types, a difference of $+9.77$ points (95\% CI $[5.86,13.69]$).
+\textbf{Additional matched recordings.} Without waveforms for the 974 unmatched recordings, we could not estimate their duration slopes. For row 5 we computed spectra for two recordings missing from the spectral table (\texttt{b1/particl1/087} and \texttt{c4/phone3/042}). Both had multiple onsets, leaving H4 unchanged. H1 slopes were $-6.10$ points within and $-15.87$ between types, a difference of $+9.77$ points (95\% CI $[5.86,13.69]$).
 
 \vfill\hrule\vspace{2pt}
 {\footnotesize Analysis code\quad\url{https://github.com/Menma-0/ast-onomatopoeia-timing}\quad See the article for the version.\par}
@@ -506,7 +506,7 @@ We centered log peak frequency within each family and assigned equal total weigh
 \vspace{6pt}\hrule
 \begingroup\setlength{\parskip}{3.5pt}\renewcommand{\arraystretch}{1.12}
 \blocktitle{Duration slopes before and after adjustment for terminal level}
-Tables~S16--S22 report post hoc checks on the same corpus. We gave each source type equal total weight. Pointwise 95\% CIs use type-clustered CR1 covariance and a $t$ distribution with $G-1$ degrees of freedom for $G$ types. We adjusted for multiple tests only within the families specified below.
+Tables~S16--S24 report post hoc checks on the same corpus. In pooled models we gave each type equal total weight. Pointwise 95\% CIs use type-clustered CR1 covariance and a $t$ distribution with $G-1$ degrees of freedom for $G$ types. We adjusted for multiple tests only within the families specified below.
 
 For each word feature we fitted a duration model to the same single-onset recordings and then added the within-type deviation and type mean of terminal level. We repeated the comparison across all onset counts. The primary models adjust for terminal level for word-final sokuon in the full sample and use duration alone for lengthening in single-onset recordings.
 
@@ -537,7 +537,7 @@ Lengthening & No & $+7.51~[4.05,10.96]$ & $+12.49~[9.88,15.09]$ & $-4.98~[-9.11,
 \bottomrule
 \end{tabular*}\par}
 
-The type means of log duration and terminal level were correlated ($r=0.856$) for single onsets. With terminal level held constant, the lengthening slope shifted by $+0.51$ points within types and $-6.40$ points between types. The adjusted within-type slope remained positive. The adjusted CI for D allowed either ordering of the slopes.
+The type means of log duration and terminal level were correlated ($r=0.856$) for single onsets. In this sample, adjustment changed W for lengthening by $+0.51$ points and B by $-6.40$, moving D by $+6.91$ points toward zero. The adjusted CI for D allowed either ordering of the slopes. For word-final sokuon, D increased by $5.07$ points for single onsets and $4.11$ points in the full sample.
 
 \blocktitle{Model choice and tests of the duration contrasts}
 The primary linear models gave negative fitted rates for 207 of 4,352 recordings in H1 and 310 of 2,191 in H4. To assess sensitivity to the link function we fitted fractional logit models with the same predictors and samples. We averaged the partial derivatives at the observed predictor values (Fig.~S2).
@@ -669,7 +669,7 @@ Length & Hop & W [95\% CI] & B [95\% CI] & D [95\% CI] \\
 \bottomrule
 \end{tabular*}\par}
 
-The three shorter windows gave smaller absolute estimates of W for H2, each with a CI spanning zero. This limits what we can infer about a perceived abrupt cutoff. W remained negative for H1 and positive for H4. With terminal level added to H4, W ranged from $+7.16$ to $+10.87$ points and the CI for D included zero at every setting.
+The three shorter windows gave smaller absolute estimates of W for H2, each with a CI spanning zero. This limits what we can infer about a perceived abrupt cutoff. W remained negative for H1 and positive for H4 (paired changes in Table~S23). With terminal level added to H4, W ranged from $+7.16$ to $+10.87$ points and the CI for D included zero at every setting.
 
 \blocktitle{Recording boundaries and within-type variation in duration}
 At the original setting (2,048/512), 645 active intervals in H1 and 254 in H4 reached the end of the file. This alone cannot establish that a sound was cut off. In H1, 790 intervals touched at least one file boundary, as did 260 in H4. We examined each restriction separately, reapplied the minimum of two recordings per type and recomputed means and weights.
@@ -693,7 +693,7 @@ H4\quad Duration varies & 1,996 / 74 & $+10.35~[5.74,14.96]$ & $+16.96~[14.03,19
 \bottomrule
 \end{tabular*}\par}
 
-Active duration was constant within six types in H1 (343 recordings) and four in H4 (195 recordings). Among the 74 types with variation in H4, separate simple regressions gave 52 positive slopes, 21 negative slopes and one zero slope. These signs describe estimates, without testing individual types. The common slope need not describe every type.
+Active duration was constant within six types in H1 (343 recordings) and four in H4 (195 recordings). In the other 74 types in H4, separate regressions gave 52 positive slopes, 21 negative slopes and one zero slope. Table~S24 gives signs for both outcomes. The common slope need not describe every type.
 \endgroup\vfill\hrule\vspace{2pt}
 {\footnotesize \texttt{frame\_sensitivity.csv}, \texttt{duration\_support.csv}.\hfill S13\par}
 \newpage
@@ -743,4 +743,57 @@ Candidate {\normalsize $F_0$} & 1.0000 & 1.0000 & 1.0000 & 1.0000 & 1.0000 \\
 We retained the definition of initial voiced obstruents and raised the upper limit of the energy band from 500~Hz to 1~kHz in the same 4,352 recordings (102 types). We standardized each energy ratio by its weighted within-type SD (0.0492 and 0.0666, respectively). At each cutoff we included the corresponding H3 test in the five-test Holm adjustment. We made no adjustment across cutoffs. The estimated within-type association was positive at both cutoffs. The slope was $+1.33$ percentage points per SD below 500~Hz (95\% CI $[0.24,2.42]$, adjusted $p=0.0344$) and $+1.22$ below 1~kHz ($[0.33,2.11]$, adjusted $p=0.0158$).
 \endgroup\vfill\hrule\vspace{2pt}
 {\footnotesize \texttt{vowel\_joint.csv}, \texttt{vowel\_slopes.csv}, \texttt{vowel\_sources.csv}, \texttt{diagnostics.json}.\hfill S14\par}
+\newpage
+{\small\bfseries SUPPLEMENTARY MATERIAL\hfill Tsuji et al.}\par
+\vspace{6pt}\hrule
+\begingroup\setlength{\parskip}{4pt}\renewcommand{\arraystretch}{1.18}
+\blocktitle{Changes in duration slopes with frame length and hop size}
+We compared the longest and shortest RMS frames in Table~S20 on the same recordings. At 48~kHz, shortening the frame from 2,048 to 256 samples (42.67 to 5.33~ms) also reduced the hop from 512 to 64 samples (10.67 to 1.33~ms). We therefore cannot separate the contributions of frame length and hop size.
+
+\textbf{Table S23.} Within-type slope (W), between-type slope (B) and their difference (D $=$ W $-$ B) in percentage points per doubling of active duration. Columns give frame length and hop in samples. The paired change is the estimate at 256/64 minus that at 2,048/512, calculated before rounding. H1 adjusts for terminal level at each setting. H4 uses duration alone.
+\par\vspace{1pt}
+{\small\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcrrc@{}}
+\toprule
+Outcome & Estimate & 2,048/512 & 256/64 & Paired change [95\% CI] \\
+\midrule
+H1\quad Word-final sokuon & W & $-6.45$ & $-5.71$ & $+0.74~[-0.35,1.83]$ \\
+4,352 recordings, 102 types & B & $-16.02$ & $-11.44$ & $+4.58~[2.54,6.62]$ \\
+ & D & $+9.57$ & $+5.73$ & $-3.84~[-6.27,-1.41]$ \\
+\midrule
+H4\quad Lengthening, single onset & W & $+10.35$ & $+6.63$ & $-3.72~[-5.92,-1.53]$ \\
+2,191 recordings, 78 types & B & $+18.07$ & $+12.41$ & $-5.66~[-6.68,-4.64]$ \\
+ & D & $-7.72$ & $-5.78$ & $+1.94~[-0.71,4.58]$ \\
+\bottomrule
+\end{tabular*}\par}
+
+As in Table~S16, we paired the CR1 contributions for each source type across the two fits. We took the square root of the sum of squared differences as the standard error and used $t$ quantiles with $G-1$ degrees of freedom for $G$ types. These post hoc intervals are pointwise, with no adjustment for multiple comparisons.
+
+At the shorter setting, both between-type slopes moved toward zero. For H1 the change in W was small relative to that in B. For H4 both slopes decreased, and the interval for the change in D included zero. Across the four settings, D for H4 was closest to zero at 512/128 ($-5.30$ points).
+
+\textbf{Shortest active intervals.} At 2,048/512, seven of the 4,352 recordings shared the minimum active duration of 42.67~ms. At 256/64, the same seven measured 8.0--13.3~ms. Thus the choice of boundaries can substantially change duration ratios for short sounds. The lower limit of 0.044~s in Table~S11 for H1 comes from the overlap of recording durations and type geometric means. The smallest type geometric mean was 44.28~ms.
+
+\blocktitle{Signs of duration slopes fitted separately by source type}
+At the primary setting (2,048/512), we regressed each use rate on $\log_2$ active duration separately for each type, with an intercept. For word-final sokuon we also fitted a model with a separate terminal-level coefficient for each type. We counted a slope as zero if its absolute value was at most $10^{-10}$ on the proportion scale. All such types had a constant use rate.
+
+\textbf{Table S24.} Counts of source types by sign of the duration slope. The first panel includes all types with uniquely estimable coefficients. The second requires positive residual degrees of freedom. Adjustment refers to terminal level. We started with the full sample for sokuon and the single-onset sample for lengthening.
+\par\vspace{1pt}
+{\small\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{4}{c}{\textbf{All estimable types}} & \multicolumn{4}{c}{\textbf{Residual df $>0$}} \\
+\cmidrule(lr){3-6}\cmidrule(l){7-10}
+Outcome & Adjustment & Total & Negative & Positive & Zero & Total & Negative & Positive & Zero \\
+\midrule
+Word-final sokuon & Yes & 94 & 61 & 32 & 1 & 92 & 61 & 31 & 0 \\
+Word-final sokuon & No & 96 & 74 & 20 & 2 & 94 & 73 & 20 & 1 \\
+Lengthening & No & 74 & 21 & 52 & 1 & 72 & 20 & 52 & 0 \\
+\bottomrule
+\end{tabular*}\par}
+
+Duration varied in 96 of 102 types for sokuon and 74 of 78 for lengthening (Table~S21). Two of the 96 types had only two recordings each, so we could not estimate both slopes and an intercept. In each row, two estimable fits had zero residual degrees of freedom. Among the 94 types with both sokuon fits, adjustment changed 13 slopes from negative to positive and one from positive to negative.
+
+These counts describe the signs of the estimates. We did not test individual types. The pooled H1 model uses a common within-type coefficient for terminal level. Each type has equal total weight, but types with greater residual variation in log duration contribute more to W (p.~S6).
+\endgroup\vfill\hrule\vspace{2pt}
+{\footnotesize \texttt{frame\_sensitivity.csv}, \texttt{review\_checks.json}.\hfill S15\par}
 \end{document}

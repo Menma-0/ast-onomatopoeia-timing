@@ -1,0 +1,241 @@
+{
+  "S23": {
+    "H1": {
+      "recordings": 4352,
+      "types": 102,
+      "2048_512": {
+        "W": -6.454822115209678,
+        "W_lo": -8.544302432535268,
+        "W_hi": -4.365341797884088,
+        "B": -16.020219899012393,
+        "B_lo": -19.24806602396946,
+        "B_hi": -12.792373774055324,
+        "D": 9.565397783802714,
+        "D_lo": 5.623405974555914,
+        "D_hi": 13.507389593049513
+      },
+      "256_64": {
+        "W": -5.713955443762616,
+        "W_lo": -7.299819174697327,
+        "W_hi": -4.1280917128279055,
+        "B": -11.440519637990633,
+        "B_lo": -13.104005777048535,
+        "B_hi": -9.777033498932731,
+        "D": 5.7265641942280165,
+        "D_lo": 3.4282909091774414,
+        "D_hi": 8.024837479278592
+      },
+      "change_256_64_minus_2048_512": {
+        "W": 0.740866671447062,
+        "W_lo": -0.34998428764653466,
+        "W_hi": 1.8317176305406586,
+        "B": 4.57970026102176,
+        "B_lo": 2.5350038472408074,
+        "B_hi": 6.624396674802712,
+        "D": -3.8388335895746977,
+        "D_lo": -6.269010839495671,
+        "D_hi": -1.4086563396537248
+      }
+    },
+    "shortest": {
+      "recordings": 4352,
+      "minimum_2048_512_ms": 42.666666666666664,
+      "at_minimum_2048_512": 7,
+      "same_recordings_256_64_min_ms": 8.0,
+      "same_recordings_256_64_max_ms": 13.333333333333334,
+      "minimum_type_geometric_mean_2048_512_ms": 44.28334146373178,
+      "common_range_lower_2048_512_ms": 44.28334146373178
+    },
+    "H4": {
+      "recordings": 2191,
+      "types": 78,
+      "2048_512": {
+        "W": 10.351821366440426,
+        "W_lo": 5.7448224554387215,
+        "W_hi": 14.958820277442129,
+        "B": 18.069685459184434,
+        "B_lo": 15.272412625238758,
+        "B_hi": 20.86695829313011,
+        "D": -7.7178640927440085,
+        "D_lo": -13.075364887202275,
+        "D_hi": -2.3603632982857423
+      },
+      "256_64": {
+        "W": 6.629672961924788,
+        "W_lo": 3.007837277925464,
+        "W_hi": 10.251508645924112,
+        "B": 12.41051917706452,
+        "B_lo": 10.196128238765045,
+        "B_hi": 14.624910115363996,
+        "D": -5.780846215139732,
+        "D_lo": -9.727971705245729,
+        "D_hi": -1.8337207250337366
+      },
+      "change_256_64_minus_2048_512": {
+        "W": -3.7221484045156377,
+        "W_lo": -5.9153931036141465,
+        "W_hi": -1.5289037054171293,
+        "B": -5.659166282119914,
+        "B_lo": -6.680335209556165,
+        "B_hi": -4.637997354683663,
+        "D": 1.9370178776042764,
+        "D_lo": -0.7096777205905873,
+        "D_hi": 4.58371347579914
+      }
+    }
+  },
+  "S24": {
+    "zero_tolerance_proportion_per_doubling": 1e-10,
+    "before_two_recordings": {
+      "H1": {
+        "types": 102,
+        "recordings": 4352
+      },
+      "H4": {
+        "types": 83,
+        "recordings": 2196
+      }
+    },
+    "H1_adjusted": {
+      "sample": {
+        "types": 102,
+        "recordings": 4352
+      },
+      "duration_constant": {
+        "types": 6,
+        "recordings": 343
+      },
+      "duration_varies": {
+        "types": 96,
+        "recordings": 4009
+      },
+      "design_columns": 3,
+      "rank_deficient_among_varying": {
+        "types": 2,
+        "recordings": 4
+      },
+      "deficient_types_by_rank": {
+        "2": 2
+      },
+      "identified": {
+        "types": 94,
+        "recordings": 4005,
+        "negative": 61,
+        "positive": 32,
+        "zero": 1
+      },
+      "constant_rate_among_zero_slopes": 1,
+      "zero_residual_df": {
+        "types": 2,
+        "recordings": 6,
+        "negative": 0,
+        "positive": 1,
+        "zero": 1
+      },
+      "positive_residual_df": {
+        "types": 92,
+        "recordings": 3999,
+        "negative": 61,
+        "positive": 31,
+        "zero": 0
+      }
+    },
+    "H1_unadjusted": {
+      "sample": {
+        "types": 102,
+        "recordings": 4352
+      },
+      "duration_constant": {
+        "types": 6,
+        "recordings": 343
+      },
+      "duration_varies": {
+        "types": 96,
+        "recordings": 4009
+      },
+      "design_columns": 2,
+      "rank_deficient_among_varying": {
+        "types": 0,
+        "recordings": 0
+      },
+      "deficient_types_by_rank": {},
+      "identified": {
+        "types": 96,
+        "recordings": 4009,
+        "negative": 74,
+        "positive": 20,
+        "zero": 2
+      },
+      "constant_rate_among_zero_slopes": 2,
+      "zero_residual_df": {
+        "types": 2,
+        "recordings": 4,
+        "negative": 1,
+        "positive": 0,
+        "zero": 1
+      },
+      "positive_residual_df": {
+        "types": 94,
+        "recordings": 4005,
+        "negative": 73,
+        "positive": 20,
+        "zero": 1
+      }
+    },
+    "H1_unadjusted_to_adjusted": {
+      "types": 94,
+      "opposite_signs": 14,
+      "negative_to_negative": 60,
+      "negative_to_positive": 13,
+      "negative_to_zero": 0,
+      "positive_to_negative": 1,
+      "positive_to_positive": 19,
+      "positive_to_zero": 0,
+      "zero_to_negative": 0,
+      "zero_to_positive": 0,
+      "zero_to_zero": 1
+    },
+    "H4_unadjusted": {
+      "sample": {
+        "types": 78,
+        "recordings": 2191
+      },
+      "duration_constant": {
+        "types": 4,
+        "recordings": 195
+      },
+      "duration_varies": {
+        "types": 74,
+        "recordings": 1996
+      },
+      "design_columns": 2,
+      "rank_deficient_among_varying": {
+        "types": 0,
+        "recordings": 0
+      },
+      "deficient_types_by_rank": {},
+      "identified": {
+        "types": 74,
+        "recordings": 1996,
+        "negative": 21,
+        "positive": 52,
+        "zero": 1
+      },
+      "constant_rate_among_zero_slopes": 1,
+      "zero_residual_df": {
+        "types": 2,
+        "recordings": 4,
+        "negative": 1,
+        "positive": 0,
+        "zero": 1
+      },
+      "positive_residual_df": {
+        "types": 72,
+        "recordings": 1992,
+        "negative": 20,
+        "positive": 52,
+        "zero": 0
+      }
+    }
+  }
+}

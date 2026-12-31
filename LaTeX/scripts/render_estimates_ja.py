@@ -1,4 +1,4 @@
-"""Render R8 Figs. S2–S4 in English and Japanese from the model outputs."""
+"""Render R9 Figs. S2–S4 in English and Japanese from the model outputs."""
 import argparse
 import json
 from pathlib import Path

@@ -1,4 +1,4 @@
-"""PDF fonts for the Japanese labels in the R8 figures."""
+"""PDF fonts for the Japanese labels in the R9 figures."""
 import matplotlib
 from matplotlib import font_manager as fm
 from matplotlib.backends.backend_pdf import RendererPdf

@@ -1,4 +1,4 @@
-"""Check the 36 aggregate files from run.sh against the published references."""
+"""Check the 37 aggregate files from run.sh against the published references."""
 
 import argparse
 import json
@@ -8,7 +8,7 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-COUNTS = {"base": 9, "results": 27}
+COUNTS = {"base": 9, "results": 28}
 RTOL = 1e-6
 ATOL = 1e-8
 

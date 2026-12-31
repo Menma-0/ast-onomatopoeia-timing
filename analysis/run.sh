@@ -49,7 +49,7 @@ cp "$TMP/f0/f0_summary.json" "$TMP/f0/f0_by_type.csv" "$R/"
 "$PY" "$C/terminal_adjustment.py" "$TMP/base.csv" "$R/terminal_adjustment.csv"
 "$PY" "$C/response_sensitivity.py" "$E" "$TMP" "$R"
 "$PY" "$C/duration_support.py" "$TMP/base.csv" "$WAV" "$R/duration_support.csv"
-"$PY" "$C/frame_sensitivity.py" "$TMP/base.csv" "$WAV" "$R/frame_sensitivity.csv"
+"$PY" "$C/frame_sensitivity.py" "$TMP/base.csv" "$WAV" "$R/frame_sensitivity.csv" "$R/review_checks.json"
 "$PY" "$C/check.py" "$OUT"
 if [ "${PLOTS:-0}" = 1 ]; then
     S="$A/../LaTeX/scripts"

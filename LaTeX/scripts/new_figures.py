@@ -1,4 +1,4 @@
-"""Render R8 Figs. 2, 3, S1 and S5 in Japanese and English.
+"""Render R9 Figs. 2, 3, S1 and S5 in Japanese and English.
 
 The alignment example is available only in fresh analysis output.
 Use --estimates-only for the three aggregate plots without the corpus.

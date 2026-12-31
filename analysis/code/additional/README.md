@@ -19,7 +19,7 @@ Use the same annotation archive and waveform root as [run.sh](../../run.sh). Thi
 ```bash
 ZIP="/path/to/annotations.zip"
 WAV="/path/to/drysrc"
-EXTRA="$HOME/ast-r8-additional"
+EXTRA="$HOME/ast-r9-additional"
 python code/additional/run.py "$ZIP" "$WAV" "$EXTRA"
 ```
 

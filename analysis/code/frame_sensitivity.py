@@ -1,5 +1,6 @@
 """Compare 2048/512, 1024/256, 512/128 and 256/64 trimming. Threshold remains -30 dB.
-Inputs: base.csv, waveform root, summary.csv. Hold the onset sample fixed.
+Inputs: base.csv, waveform root, summary.csv and optionally review_checks.json.
+Hold the onset sample fixed.
 W and B are percentage points per duration doubling, or per dB for terminal level.
 Confidence intervals are pointwise type-clustered CR1.
 """
@@ -42,7 +43,7 @@ def estimate(s, cols, y):
     return res
 
 
-def main(f, root, output):
+def main(f, root, output, review=None):
     d = pd.read_csv(f)
     assert len(d) == 4352
     L = [2048, 1024, 512, 256]
@@ -77,6 +78,10 @@ def main(f, root, output):
     res = pd.DataFrame(rows)
     print(res.round(3).to_string(index=False))
     res.to_csv(output, index=False)
+    if review is not None:
+        from review_checks import write_checks
+
+        write_checks(d, r, res, review)
 
 
 if __name__ == "__main__":

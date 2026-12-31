@@ -1,18 +1,18 @@
 # Sound duration and Japanese onomatopoeia within and across source types
 
-## Reproduction guide for R8
+## Reproduction guide for R9
 
 The English and Japanese manuscripts use the same estimates. The main comparisons concern how rates of word-final sokuon (H1) and lengthening (H4) vary with active sound duration within and between source types.
 
-The package includes two fixed lists of recording identifiers, 36 aggregate files for [run.sh](run.sh) and one [separate set of diagnostic results](results/additional/diagnostics.json). The reference tables suffice to inspect the estimates and redraw Figs. 2, 3 and S5. Recomputing the analyses and rendering every figure requires the two corpus inputs below.
+The package includes two fixed lists of recording identifiers, 37 aggregate files for [run.sh](run.sh) and one [separate set of diagnostic results](results/additional/diagnostics.json). The reference tables suffice to inspect the estimates and redraw Figs. 2, 3 and S5. Recomputing the analyses and rendering every figure requires the two corpus inputs below.
 
 ## Set up the environment
 
 Run the commands from this `analysis/` directory in Bash. We tested the complete workflow with Python 3.14.5 and the packages pinned in [base/requirements.txt](base/requirements.txt).
 
 ```bash
-python3 -m venv "$HOME/.venvs/ast-r8"
-source "$HOME/.venvs/ast-r8/bin/activate"
+python3 -m venv "$HOME/.venvs/ast-r9"
+source "$HOME/.venvs/ast-r9/bin/activate"
 python -m pip install -r base/requirements.txt
 ```
 
@@ -21,7 +21,7 @@ For figures, keep the [plotting scripts](../LaTeX/scripts/README.md) in `../LaTe
 To draw only Figs. 2, 3 and S5 from the reference tables, run
 
 ```bash
-python ../LaTeX/scripts/new_figures.py --results results --estimates-only --out "$HOME/ast-r8-plots"
+python ../LaTeX/scripts/new_figures.py --results results --estimates-only --out "$HOME/ast-r9-plots"
 ```
 
 ## Prepare the corpus inputs
@@ -38,11 +38,11 @@ Replace the input paths below with the paths on your machine. The output directo
 ```bash
 ZIP="/path/to/annotations.zip"
 WAV="/path/to/drysrc"
-OUT="$HOME/ast-r8-recalculated"
+OUT="$HOME/ast-r9-recalculated"
 PLOTS=1 PYTHON=python bash run.sh "$ZIP" "$WAV" "$OUT"
 ```
 
-[run.sh](run.sh) regenerates the files under `$OUT/base/` and `$OUT/results/`. It then runs [code/check.py](code/check.py) against the 9 reference files in `base/` and 27 in `results/`. A successful check prints `36 tables checked.` The floating-point tolerances are 1e−6 relative and 1e−8 absolute. The comparison excludes environment metadata and the Fig. S1 example, which is omitted from the distributed JSON. With `PLOTS=1`, the scripts then save three main and five supplementary PDF figures per language in `$OUT/figures/` (Japanese) and `$OUT/figures/en/` (English). The numerical check does not compare PDF files.
+[run.sh](run.sh) regenerates the files under `$OUT/base/` and `$OUT/results/`. It then runs [code/check.py](code/check.py) against the 9 reference files in `base/` and 28 in `results/`. A successful check prints `37 tables checked.` The floating-point tolerances are 1e−6 relative and 1e−8 absolute. The comparison excludes environment metadata and the Fig. S1 example, which is omitted from the distributed JSON. With `PLOTS=1`, the scripts then save three main and five supplementary PDF figures per language in `$OUT/figures/` (Japanese) and `$OUT/figures/en/` (English). The numerical check does not compare PDF files.
 
 To repeat the numerical check without rerunning the analyses, use
 
@@ -52,10 +52,10 @@ python code/check.py "$OUT"
 
 ### Independent checks for the supplement
 
-Use a second new output directory for the [independent calculations](code/additional/README.md). These cover the logit models, sign-flip tests, alternative frequency bands and the acceptance-rating check on pp. S11, S12 and S14. This command compares its own output with [results/additional/diagnostics.json](results/additional/diagnostics.json) separately from the 36-file comparison.
+Use a second new output directory for the [independent calculations](code/additional/README.md). These cover the logit models, sign-flip tests, alternative frequency bands and the acceptance-rating check on pp. S11, S12 and S14. This command compares its own output with [results/additional/diagnostics.json](results/additional/diagnostics.json) separately from the 37-file comparison.
 
 ```bash
-EXTRA="$HOME/ast-r8-additional"
+EXTRA="$HOME/ast-r9-additional"
 python code/additional/run.py "$ZIP" "$WAV" "$EXTRA"
 ```
 
@@ -94,6 +94,7 @@ The table lists the reference files. The corresponding regenerated files have th
 | Response order and confidence, Tables S18 and S19 and the Fig. 1 examples | `results/response_sensitivity.csv`, `results/response_diagnostics.json`, `results/paired_slot_differences.csv` |
 | Frame settings and active intervals at recording boundaries, Tables S20 and S21 | `results/frame_sensitivity.csv`, `results/duration_support.csv` |
 | Independent checks on pp. S11, S12 and S14, including Tables S17 and S22 | `results/additional/diagnostics.json` |
+| Paired changes across frame settings and signs of separate type slopes, Tables S23 and S24 | [`results/review_checks.json`](results/review_checks.json), `results/frame_sensitivity.csv` |
 
 ### Duration and terminal level
 
@@ -117,12 +118,21 @@ The coverage conditions overlap. For instance, `c4/phone3` has four matched reco
 
 ### Supplementary checks of duration and response coding
 
-The four supplementary scripts below use the same 4,352 recordings as their starting point. In the primary H4 model, 2,191 single-onset recordings from 78 source types remain after applying the minimum of two recordings per type. Each type receives equal total weight. Pointwise 95% intervals use CR1 standard errors clustered by type and a t distribution with G − 1 degrees of freedom. H1 and H4 slopes are in percentage points per doubling of duration.
+The following supplementary checks use the same 4,352 recordings as their starting point. In the primary H4 model, 2,191 single-onset recordings from 78 source types remain after applying the minimum of two recordings per type. Each type receives equal total weight. Pointwise 95% intervals use CR1 standard errors clustered by type and a t distribution with G − 1 degrees of freedom. H1 and H4 slopes are in percentage points per doubling of duration.
 
 - **Table S16.** [terminal_adjustment.py](code/terminal_adjustment.py) fits each outcome with and without both components of terminal level on identical recordings. The samples are `all` and `single_onset`. The row `adjusted_minus_unadjusted` uses the difference of the two models’ corrected contributions from each type to retain the covariance between estimates.
 - **Tables S18 and S19.** [response_sensitivity.py](code/response_sensitivity.py) reads the three response positions in file order. No preference ranking is assumed. In `max_confidence`, ties share the weight of one triple. The script averages triples within listener and recording, then listeners within recording. The `peak_o` estimates use identifiable first vowels and express percentage points per doubling of peak frequency. Each paired contrast uses the difference in rates for the same recording, earlier position minus later position. The column `holm9_W` adjusts the nine within-type tests across three position pairs and three outcomes. In `response_diagnostics.json`, position 0 pools all three entries. The `whistles` field gives aggregate counts for the two examples in Fig. 1.
 - **Table S20.** [frame_sensitivity.py](code/frame_sensitivity.py) recomputes active duration and terminal level at a fixed −30 dB threshold. Window lengths are 2,048, 1,024, 512 and 256 samples and the hop is one quarter of the window. The onset counts from the original untrimmed waveforms stay fixed. `H2_per_dB` reports percentage points per dB of terminal level.
 - **Table S21.** [duration_support.py](code/duration_support.py) checks the active interval against the recording edges. The row `end_inside` excludes intervals that reach the end of the recording. The row `both_inside` excludes intervals that reach either edge. The separate `varying_duration_types` analysis excludes types with constant duration. Every restriction is followed by the two-recording minimum per type. For H4, `pos`, `neg` and `zero` count the signs of the within-type covariances among types with varying duration.
+
+### Frame changes and separate type slopes on p. S15
+
+[frame_sensitivity.py](code/frame_sensitivity.py) passes the unrounded measurements for Table S20 to [review_checks.py](code/review_checks.py). The latter writes only aggregate results to [review_checks.json](results/review_checks.json).
+
+- **Table S23.** For `S23.H1` and `S23.H4`, the fields `2048_512` and `256_64` identify the frame length and hop in samples. H1 uses the terminal level measured at each setting. H4 uses duration alone. The estimates at each setting are checked against Table S20. In `change_256_64_minus_2048_512`, the shorter setting comes first in the subtraction. As for Table S16, each standard error is the square root of the sum of squared differences between each type’s CR1 contributions. The suffixes `_lo` and `_hi` mark the pointwise 95% limits. There is no multiplicity adjustment.
+- **Shortest intervals.** `S23.shortest` identifies the minimum duration among all 4,352 recordings at 2,048/512, counts ties and measures those same recordings at 256/64. The lower end of the H1 common range in Table S11 is the larger of the minimum recording duration and the smallest type geometric mean. The JSON gives these lengths in milliseconds.
+- **Table S24.** `S24` gives the counts for `H1_adjusted`, `H1_unadjusted` and `H4_unadjusted` at 2,048/512. Each separate regression includes an intercept and log₂ duration. The adjusted regressions also fit a terminal-level coefficient separately for each type. `before_two_recordings` gives the starting counts for each sample. Among types with variation in duration, `rank_deficient_among_varying` counts exclusions due to collinearity or insufficient recordings. The keys in `deficient_types_by_rank` give the observed design ranks. The first panel, `identified`, includes all full-rank fits. The second, `positive_residual_df`, requires more recordings than independent columns. A slope with absolute value at most 1e−10 in proportions per doubling counts as zero. The field `constant_rate_among_zero_slopes` counts how many of these types had a constant response rate. For the present data it equals the number of zero slopes.
+- **Changes in sign.** `S24.H1_unadjusted_to_adjusted` compares only types with both fits. The field `opposite_signs` sums changes from negative to positive and from positive to negative. These are descriptive counts. The pooled model has a common within-type slope and, for H1, a common within-type adjustment for terminal level.
 
 ### First vowels and temporal position
 
